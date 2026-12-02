@@ -1,0 +1,317 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Sampled from design/*.png (light mockups); contrast table in docs/design/decisions.md ADR-04. */
+  --paper: #e4e0dc;
+  --paper-2: #f0ece6;
+  --ink: #0b0b0c;
+  --muted: #575554;
+  --line: #cdc8c2;
+  --accent: #141414;
+  --sky: #2f5f8a;
+  --cta: #141414;
+  --cta-ink: #fefefe;
+  --grid: rgb(20 20 20 / 0.07);
+  color-scheme: light;
+}
+
+:root.dark {
+  /* Sampled from design/*.png (dark mockups). */
+  --paper: #0b182c;
+  --paper-2: #11223a;
+  --ink: #f8f4ec;
+  --muted: #898d97;
+  --line: #334053;
+  --accent: #dcaa66;
+  --sky: #7fb2e0;
+  --cta: #dcaa66;
+  --cta-ink: #0b182c;
+  --grid: rgb(220 170 102 / 0.1);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-sky: var(--sky);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
+  --color-grid: var(--grid);
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --animate-rise: rise 0.5s ease-out both;
+  --animate-pipeline: pipeline 3.2s linear infinite;
+  --animate-stage: stage 3.2s ease-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-roll: roll 1.2s ease-in-out infinite;
+  --animate-lift: lift 1s ease-in-out infinite;
+}
+
+/* Beyond → hobby tiles: each icon has its own move on hover. */
+@keyframes roll {
+  50% {
+    transform: translateX(10px) rotate(180deg);
+  }
+}
+
+@keyframes lift {
+  50% {
+    transform: translateY(-8px) scaleX(1.06);
+  }
+}
+
+/* Plans roadmap: the route draws itself while it scrolls through the viewport. */
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Pulse runs along the rail (25% wide, so its centre covers -12.5%..112.5%); each stage flashes as it passes. */
+@keyframes pipeline {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+
+@keyframes stage {
+  0%,
+  25%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes parallax {
+  to {
+    transform: translateY(var(--parallax-shift, 120px));
+  }
+}
+
+/* Blueprint grids (MOTION.md L0 fine 8px, L1 major 64px), faded towards the edges. */
+.bg-grid-fine,
+.bg-grid-major {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at 60% 40%, black 20%, transparent 75%);
+}
+.bg-grid-fine {
+  background-size: 8px 8px;
+}
+.bg-grid-major {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Home hero: accent grid lit around the pointer; --x/--y come from BlueprintCursor. Aligns with .bg-grid-major. */
+.grid-spotlight {
+  background-image:
+    linear-gradient(var(--accent) 1px, transparent 1px),
+    linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.35;
+  mask-image: radial-gradient(circle 220px at var(--x, -999px) var(--y, -999px), black, transparent);
+}
+
+/* Motion (docs/design/MOTION.md): CSS scroll timelines only; static where unsupported, on small screens and under reduced motion. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Cards rise in as they scroll into view; without support they are simply visible. */
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .route-draw {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 60%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    .parallax {
+      will-change: transform;
+      animation: parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    /* Page-header panels drift while their header is on screen. */
+    .parallax-view {
+      will-change: transform;
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* Projects: exploded axonometric view (ProjectSheet). Plates sit stacked until the sheet is hovered or focused;
+   touch screens get the exploded view straight away. --k is the explode factor (0.3 assembled → 1 exploded). */
+.axo {
+  --s: 5rem;
+  --k: 1;
+  --max: 2.5rem;
+  --fit: 5.5rem; /* total spread budget, so 5 floors still fit the frame */
+  --step: min(var(--max), var(--fit) / (var(--n) - 1));
+  --gap: calc(var(--k) * var(--step));
+  /* Grid fades around the stack, not the default hero spot, so the bottom floors stay visible. */
+  mask-image: radial-gradient(ellipse at 37% 50%, black 60%, transparent 95%);
+}
+@media (min-width: 768px) {
+  .axo {
+    --s: 9.5rem;
+    --max: 3.25rem;
+    --fit: 12rem;
+  }
+}
+@media (hover: hover) {
+  .sheet:not(:hover, :focus-within) .axo {
+    --k: 0.3;
+  }
+}
+.axo-layer {
+  transform: translateY(calc((var(--i) - (var(--n) - 1) / 2) * var(--gap)));
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Each floor is a slab: a darker copy of the plate drawn just below it gives it thickness. */
+.axo-layer::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: var(--s);
+  height: var(--s);
+  transform: translateY(8px) rotateX(60deg) rotateZ(-45deg);
+  border: 1.5px solid color-mix(in srgb, var(--muted) 70%, transparent);
+  background: var(--paper);
+}
+.axo-plate {
+  grid-area: 1 / 1;
+  width: var(--s);
+  height: var(--s);
+  transform: rotateX(60deg) rotateZ(-45deg);
+  border: 1.5px solid color-mix(in srgb, var(--muted) 55%, transparent);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 10px 10px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 10px 10px,
+    var(--paper-2);
+  /* Inner frame: a second outline inside the plate, like a floor plan's walls. */
+  box-shadow:
+    inset 0 0 0 7px var(--paper-2),
+    inset 0 0 0 8px color-mix(in srgb, var(--muted) 50%, transparent);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.axo-layer:first-of-type .axo-plate {
+  border-color: var(--accent);
+}
+.axo-label {
+  left: calc(50% + var(--s) * 0.75);
+  opacity: calc((var(--k) - 0.3) / 0.7);
+  transition: opacity 0.4s;
+}
+.axo-axis {
+  height: calc((var(--n) - 1) * var(--step) + 2rem);
+  transform: translateY(-50%) scaleY(var(--k));
+  transition: transform 0.7s;
+}
+.axo-packet {
+  opacity: calc((var(--k) - 0.3) / 0.7);
+  animation: packet 1.8s ease-in-out infinite;
+}
+@keyframes packet {
+  from {
+    transform: translateY(calc((var(--n) - 1) / -2 * var(--gap)));
+  }
+  to {
+    transform: translateY(calc((var(--n) - 1) / 2 * var(--gap)));
+  }
+}
+/* Legend row ↔ plate: hovering a layer in the list lights up its plate. */
+.sheet:has([data-layer="0"]:hover) [data-plate="0"],
+.sheet:has([data-layer="1"]:hover) [data-plate="1"],
+.sheet:has([data-layer="2"]:hover) [data-plate="2"],
+.sheet:has([data-layer="3"]:hover) [data-plate="3"],
+.sheet:has([data-layer="4"]:hover) [data-plate="4"] {
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 0 0 7px var(--paper-2),
+    inset 0 0 0 8px var(--accent),
+    0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+html {
+  scroll-padding-top: 5rem; /* sticky header */
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* UI chrome and decoration are not content: keep them out of selection and copy.
+   Fields stay selectable; page components add `select-none` to chip/card UI themselves. */
+nav,
+button,
+label,
+[aria-hidden="true"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
