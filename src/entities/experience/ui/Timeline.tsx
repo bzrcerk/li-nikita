@@ -39,7 +39,7 @@ export function Timeline({
             aria-hidden="true"
             className={`absolute top-6 -left-[1.95rem] size-3 rounded-full border-2 border-accent sm:top-8 ${item.end ? "bg-paper" : "bg-accent"}`}
           >
-            {!item.end && <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />}
+            {!item.end && <span className="absolute inset-0 animate-ping-3 rounded-full bg-accent opacity-60 motion-reduce:hidden" />}
           </span>
           <p className="flex flex-wrap gap-x-3 font-mono text-xs text-muted">
             <span>

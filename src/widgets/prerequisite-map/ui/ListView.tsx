@@ -1,6 +1,6 @@
 import { getDirect } from "@/entities/subject";
 import type { Locale } from "@/shared/i18n";
-import { fill } from "../lib/fill";
+import { fill } from "@/shared/lib";
 import type { Layout } from "../model/layout";
 import type { MapLabels } from "./labels";
 

@@ -36,6 +36,8 @@ npm run dev        # local dev server
 npm run build      # static export → out/   (this is what gets uploaded)
 npm run lint       # ESLint incl. FSD import rules
 npx tsc --noEmit   # type check (catches missing translations)
+npm test           # Vitest unit tests (tests/unit)
+npm run test:e2e   # Playwright e2e (tests/e2e)
 npx serve out      # preview the exported site like the host will
 ```
 
@@ -48,7 +50,7 @@ Therefore:
 - 404 → `out/404.html`; `public/.htaccess` sets `ErrorDocument 404 /404.html` and forces HTTPS.
 
 ## Dependencies — ASK FIRST
-Pre-approved: `next`, `react`, `react-dom`, `typescript`, `tailwindcss`, `@tailwindcss/*`, `eslint*`, the two `@fontsource-variable/*` fonts, `lucide-react`, `react-icons` (Ionicons `io5` and Simple Icons `si` sets only), and dev-only `@playwright/test`.
+Pre-approved: `next`, `react`, `react-dom`, `typescript`, `tailwindcss`, `@tailwindcss/*`, `eslint*`, the two `@fontsource-variable/*` fonts, `lucide-react`, `react-icons` (Ionicons `io5` and Simple Icons `si` sets only), dev-only `@playwright/test` (e2e), and these dev-only tools approved on 2026-12-03: `vitest` (unit tests), `serve` (local preview of `out/`), `html-validate`, `linkinator` and `lighthouse` (quality checks), plus `@marp-team/marp-cli`, `@mermaid-js/mermaid-cli` and `md-to-pdf` (documentation build).
 **Any other package (runtime or dev): stop and ask the user before installing.** Ask in this format:
 > Package: `name@version` · Why: … · Size (bundlephobia/min+gzip): … · License: … · Alternative without it: …
 Subagents can't ask the user: they stop and return the request to the main agent, which asks. Never install as a "temporary" step. Remove packages that end up unused.
@@ -61,7 +63,7 @@ Subagents can't ask the user: they stop and return the request to the main agent
 - Sizes: 16 / 20 / 24 px with `currentColor`, so color comes from tokens.
 
 ## Images
-Images will be provided later by the user. Never download, generate or invent images. Use `<ImagePlaceholder id="IMG-xx" ratio="…" />` and register it in `docs/design/IMAGES.md` (path, size, alt text in kk/ru/en).
+The only image is the Home portrait (`public/images/home/hero.webp`, IMG-01). The user decided on 2026-12-03 that no more images will be added. Never download, generate or invent images. Every image is registered in `docs/design/IMAGES.md` with its path, size and alt text in kk/ru/en.
 
 ## Motion
 The site has a **parallax effect**. Follow `docs/design/MOTION.md`: CSS scroll-driven animations first, an rAF/IntersectionObserver fallback only if needed, transform and opacity only, and everything off under `prefers-reduced-motion`.
@@ -99,7 +101,7 @@ Rules:
 - Every page: `generateMetadata` with localized title/description + `alternates.languages` (hreflang).
 
 ## Conventions
-- Server Components by default; `"use client"` only for switcher, theme toggle, mobile menu, root redirect.
+- Server Components by default; `"use client"` only for interactive islands: header nav (active item), language switcher, theme toggle, mobile menu, root redirect, prerequisite map, HFT tabs, copy-email button, local clock, hero cursor, motion pause.
 - Design reference (`docs/design/reference/`) is **inspiration, not a spec**: follow the brief in `docs/design/REFERENCE.md`, never copy 1:1. SPEC + accessibility win over the reference.
 - Theme: blueprint concept. Dark = midnight navy + muted gold + ivory; light = bone ivory + near-black. Token table in `docs/design/REFERENCE.md`.
 - Colors/fonts only through tokens (`bg-paper`, `text-ink`, `text-accent`, `border-line`, `bg-control`, `font-mono`…). No raw hex in components.

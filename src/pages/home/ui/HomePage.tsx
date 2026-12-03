@@ -6,6 +6,7 @@ import { skills } from "@/shared/config";
 import { pagePath, type Dictionary, type Locale } from "@/shared/i18n";
 import { Container, Icon, Section, type IconName } from "@/shared/ui";
 import { HomeHero } from "./HomeHero";
+import { MotionPause } from "./MotionPause";
 
 const half = Math.ceil(skills.length / 2);
 const skillRows = [skills.slice(0, half), skills.slice(half)];
@@ -72,7 +73,7 @@ export function HomePage({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                       />
                     ))}
                     <span className="absolute size-2.5 -translate-x-1/2 rounded-full bg-accent ring-4 ring-paper" style={{ left: `${studyDone}%` }}>
-                      <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" />
+                      <span className="absolute inset-0 animate-ping-3 rounded-full bg-accent opacity-60" />
                     </span>
                   </span>
                   <span>{studyYears.end}</span>
@@ -81,24 +82,27 @@ export function HomePage({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
               {/* HFT work drawn as a CI pipeline: a pulse runs along the rail and lights each stage in turn (delay = 0.85s × index, synced with the 3.2s pulse). */}
               <NowCard icon="work" title={now.work}>
-                <ol aria-label={now.areasLabel} className="relative mt-6 grid grid-cols-4 gap-2 select-none">
+                <div className="relative mt-6 select-none">
+                  {/* Decorative rail; kept outside <ol>, which may only contain <li>. */}
                   <span aria-hidden="true" className="absolute top-5 right-[12.5%] left-[12.5%] h-px overflow-hidden bg-line">
                     <span className="absolute inset-y-0 left-0 w-1/4 animate-pipeline bg-linear-to-r from-transparent via-accent to-transparent" />
                   </span>
-                  {workAreas.map(([key, icon], i) => (
-                    <li key={key} className="flex flex-col items-center gap-2 text-center">
-                      <span className="relative grid size-10 place-items-center rounded-full border border-line bg-paper-2 text-accent">
-                        <span
-                          aria-hidden="true"
-                          className="absolute -inset-px animate-stage rounded-full border border-accent opacity-0"
-                          style={{ animationDelay: `${i * 0.85}s` }}
-                        />
-                        <Icon name={icon} />
-                      </span>
-                      <span className="text-xs leading-tight sm:text-sm">{now.areas[key]}</span>
-                    </li>
-                  ))}
-                </ol>
+                  <ol aria-label={now.areasLabel} className="relative grid grid-cols-4 gap-2">
+                    {workAreas.map(([key, icon], i) => (
+                      <li key={key} className="flex flex-col items-center gap-2 text-center">
+                        <span className="relative grid size-10 place-items-center rounded-full border border-line bg-paper-2 text-accent">
+                          <span
+                            aria-hidden="true"
+                            className="absolute -inset-px animate-stage rounded-full border border-accent opacity-0"
+                            style={{ animationDelay: `${i * 0.85}s` }}
+                          />
+                          <Icon name={icon} />
+                        </span>
+                        <span className="text-xs leading-tight sm:text-sm">{now.areas[key]}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               </NowCard>
             </div>
 
@@ -164,36 +168,38 @@ export function HomePage({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
         <Section id="skills" title={dict.home.skillsTitle}>
           {/* Two marquee rows in opposite directions; each list is rendered twice for a seamless loop, the copy is hidden from AT.
-              Hover pauses the row; under reduced motion the copy is hidden and the list wraps statically. */}
-          <div className="space-y-3">
-            {skillRows.map((row, r) => (
-              <div
-                key={r}
-                className="group/row flex overflow-hidden select-none mask-x-from-85% mask-x-to-100% motion-reduce:mask-none"
-              >
-                {[false, true].map((copy) => (
-                  <ul
-                    key={String(copy)}
-                    aria-hidden={copy || undefined}
-                    className={`flex shrink-0 animate-marquee gap-3 py-2 pr-3 group-hover/row:[animation-play-state:paused] motion-reduce:shrink motion-reduce:flex-wrap ${
-                      r % 2 ? "[animation-direction:reverse] [animation-duration:38s]" : ""
-                    } ${copy ? "motion-reduce:hidden" : ""}`}
-                  >
-                    {row.map(({ name, icon }) => (
-                      <li key={name}>
-                        <span className="group flex items-center gap-2 rounded-full border border-line bg-paper-2 py-2 pr-4 pl-2 shadow-[0_6px_16px_-10px] shadow-ink/40 transition-all hover:-translate-y-1 hover:border-accent hover:shadow-accent/60">
-                          <span className="grid size-7 place-items-center rounded-full bg-paper text-muted transition-colors group-hover:text-accent">
-                            <Icon name={icon} size={16} />
+              Hover or the pause button stops the rows; under reduced motion the copy is hidden and the list wraps statically. */}
+          <MotionPause label={dict.home.pauseMotion}>
+            <div className="space-y-3">
+              {skillRows.map((row, r) => (
+                <div
+                  key={r}
+                  className="group/row flex overflow-hidden select-none mask-x-from-85% mask-x-to-100% motion-reduce:mask-none"
+                >
+                  {[false, true].map((copy) => (
+                    <ul
+                      key={String(copy)}
+                      aria-hidden={copy || undefined}
+                      className={`flex shrink-0 animate-marquee gap-3 py-2 pr-3 group-hover/row:[animation-play-state:paused] group-data-paused/marquee:[animation-play-state:paused] motion-reduce:shrink motion-reduce:flex-wrap ${
+                        r % 2 ? "[animation-direction:reverse] [animation-duration:38s]" : ""
+                      } ${copy ? "motion-reduce:hidden" : ""}`}
+                    >
+                      {row.map(({ name, icon }) => (
+                        <li key={name}>
+                          <span className="group flex items-center gap-2 rounded-full border border-line bg-paper-2 py-2 pr-4 pl-2 shadow-[0_6px_16px_-10px] shadow-ink/40 transition-all hover:-translate-y-1 hover:border-accent hover:shadow-accent/60">
+                            <span className="grid size-7 place-items-center rounded-full bg-paper text-muted transition-colors group-hover:text-accent">
+                              <Icon name={icon} size={16} />
+                            </span>
+                            <span className="font-mono text-sm whitespace-nowrap">{name}</span>
                           </span>
-                          <span className="font-mono text-sm whitespace-nowrap">{name}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ))}
-              </div>
-            ))}
-          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </MotionPause>
         </Section>
       </Container>
     </>

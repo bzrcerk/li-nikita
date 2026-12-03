@@ -26,8 +26,9 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
               }}
               className="block px-1.5 py-1.5 text-muted hover:text-ink aria-[current]:font-bold aria-[current]:text-accent"
             >
-              <span aria-hidden="true">{localeShort[locale]}</span>
-              <span className="sr-only">{localeNames[locale]}</span>
+              {/* Visible short name stays in the accessible name (WCAG 2.5.3 Label in Name). */}
+              {localeShort[locale]}
+              <span className="sr-only"> {localeNames[locale]}</span>
             </Link>
           </li>
         ))}

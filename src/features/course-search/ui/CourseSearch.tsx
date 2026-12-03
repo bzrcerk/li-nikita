@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { Icon } from "@/shared/ui";
 import { normalize } from "../lib/normalize";
+import { fill } from "@/shared/lib";
 
 export type CourseOption = { id: string; code: string | null; name: string; hint: string };
 
@@ -119,7 +120,7 @@ export function CourseSearch({
         ))}
       </ul>
       <p id={`${id}-status`} aria-live="polite" className="absolute top-full left-3 mt-1 text-sm text-muted">
-        {term && matches.length === 0 ? labels.noMatch.replace("{q}", query.trim()) : ""}
+        {term && matches.length === 0 ? fill(labels.noMatch, { q: query.trim() }) : ""}
       </p>
     </div>
   );
