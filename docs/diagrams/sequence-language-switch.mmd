@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant S as LanguageSwitcher (client)
+  participant LS as localStorage
+  participant R as Next.js router
+  participant A as Apache (InfinityFree)
+  participant H as Static HTML /kk/projects/
+
+  U->>S: click "ҚАЗ" on /en/projects/
+  S->>S: rest = pathname minus first segment → "projects/"
+  S->>LS: setItem("lang", "kk") (try/catch)
+  S->>R: navigate to /kk/projects/
+  R->>A: GET /kk/projects/ (RSC payload / HTML)
+  A->>H: serve out/kk/projects/index.html
+  H-->>U: page in Kazakh, <html lang="kk">, same section
+
+  Note over U,H: Later: first visit to "/"
+  U->>A: GET /
+  A-->>U: out/index.html (chooser + LocaleRedirect)
+  U->>LS: getItem("lang") → "kk"
+  U->>U: matchLocale(["kk", ...navigator.languages]) → kk
+  U->>A: location.replace("/kk/")

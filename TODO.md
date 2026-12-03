@@ -20,8 +20,8 @@
 ---
 
 ## Block 0 — Inputs 🧑 (≈ 40 min, before any code)
-- [ ] **0.1** Fill all `TODO_CONTENT` in `docs/CONTENT.md`: high school, elective names, semesters 7–8 with prerequisites, hobbies, achievements, extracurricular, plans, full HFT name, Instagram.
-- [ ] **0.6** HFT details for the Experience page: what you build in backend / mobile / frontend / CI/CD and with which tools (e.g. Docker, GitHub Actions, React Native/Flutter) → 🤖 update the HFT description + add the tools to skills.
+- [x] **0.1** Fill all `TODO_CONTENT` in `docs/CONTENT.md`: high school, elective names, semesters 7–8 with prerequisites, hobbies, achievements, extracurricular, plans, full HFT name, Instagram.
+- [x] **0.6** HFT details for the Experience page: what you build in backend / mobile / frontend / CI/CD and with which tools (e.g. Docker, GitHub Actions, React Native/Flutter) → 🤖 update the HFT description + add the tools to skills.
 - [ ] **0.2** Decide the `?` items in CONTENT.md (email public? HFT link? WhatsApp → recommended: omit).
 - [ ] **0.3** Put design reference files in `docs/design/reference/`.
 - [ ] **0.4** Export this planning chat (Claude.ai) into `docs/ai/raw/01-planning.md`. This is AI evidence #1 with the exact first prompt.
@@ -45,8 +45,8 @@
 - [x] **3.1** `app/[lang]/layout.tsx`: `<html lang>`, `generateStaticParams`, `dynamicParams=false`, skip link, `<main id="main">`, base metadata + hreflang. → `feat(app): localized root layout`
 - [x] **3.2** `app/(root)`: language chooser page + client redirect (saved → browser → default) + links without JS. Done when AC-05/06 hold. → `feat(i18n): root language redirect`
 - [x] **3.3** `features/switch-language` (keeps the path, saves to localStorage) + `features/toggle-theme` (no-flash inline script, remembers the choice). Done when AC-03 and AC-13 hold. → `feat: language switcher and theme toggle`
-- [ ] **3.4** `widgets/site-header` (nav, active item, switcher, theme) + mobile menu (`aria-expanded`, Esc closes, focus trap) + `widgets/site-footer`. Check at 360/768/1280. → `feat(layout): header, mobile nav, footer` ⚠ partial: mobile menu has no focus trap
-- [ ] **3.5** Not-found page (localized links) + `public/.htaccess` (HTTPS, 404, UTF-8). → `feat: 404 page and htaccess`
+- [x] **3.4** `widgets/site-header` (nav, active item, switcher, theme) + mobile menu (`aria-expanded`, Esc closes, focus trap) + `widgets/site-footer`. Check at 360/768/1280. → `feat(layout): header, mobile nav, footer`
+- [x] **3.5** Not-found page (localized links) + `public/.htaccess` (HTTPS, 404, UTF-8). → `feat: 404 page and htaccess`
 
 ## Block 4 — Content pages 🤖 (one vertical slice per task: entity → page → 3 languages → metadata)
 - [x] **4.1** Home: hero (name, role, intro), "Right now", links to sections. Leave space for the parallax layers (block 7). FR-01 → `feat(home): home page`
@@ -59,7 +59,7 @@
 - **Checkpoint #3 prep:** everything clickable locally in 3 languages.
 
 ## Block 5 — First deploy (early, to catch hosting problems) 🧑🤖 (T8)
-- [ ] **5.1** 🧑 InfinityFree account + free subdomain + SSL certificate (`SETUP.md` §6).
+- [x] **5.1** 🧑 InfinityFree account + free subdomain + SSL certificate (`SETUP.md` §6).
 - [ ] **5.2** `npm run build` → upload the contents of `out/` to `htdocs/` → check HTTPS, `/` redirect, 3 languages, 404, Kazakh letters. Write down every problem. → `chore: first deploy` (+ note in `docs/launch/launch-evidence.md`)
 - **Checkpoint #3 (prototype review):** show the live URL + repo structure.
 
@@ -77,19 +77,19 @@
 - [ ] **7.3** Visual polish pass against the design brief (spacing, type scale, hover/focus states, dark/light). → `style: polish` ⚠ partial: selection color + anchor offset done; needs a visual pass in the browser
 
 ## Block 8 — Real content & cleanup 🧑🤖 (T2, T4)
-- [ ] **8.1** 🧑 Provide images (`docs/design/IMAGES.md`) → 🤖 swap placeholders, set sizes, alt text in 3 languages, OG image. → `feat: add real images`
-- [ ] **8.2** `npm run check:content` passes (no `TODO_CONTENT`), no `ImagePlaceholder` left, no lorem/fake facts. → `chore: final content`
-- [ ] **8.3** Cleanup: unused files, components and packages (`npx depcheck`), dead code, console.logs; README first version. → `refactor: cleanup` (`/log-ai refactoring`)
+- [x] **8.1** 🧑 Provide images (`docs/design/IMAGES.md`) → 🤖 swap placeholders, set sizes, alt text in 3 languages, OG image. → `feat: add real images` — only the portrait (IMG-01); the other images were dropped by Nikita on 2026-12-03
+- [x] **8.2** `npm run check:content` passes (no `TODO_CONTENT`), no `ImagePlaceholder` left, no lorem/fake facts. → `chore: final content`
+- [x] **8.3** Cleanup: unused files, components and packages (`npx depcheck`), dead code, console.logs; README first version. → `refactor: cleanup` (`/log-ai refactoring`)
 
 ## Block 9 — Testing 🧑🤖 (T6, NFR-03/05/06)
-- [ ] **9.1** Playwright e2e: navigation, language switch on every page, root redirect, mobile menu, 404, map (search/mode/reset/keyboard), reduced-motion (home marquee/pipeline/cursor static). → `test: e2e suite` (`/log-ai testing`)
-- [ ] **9.2** Automated checks, outputs saved to `docs/testing/evidence/`: build, lint, typecheck, html-validate, linkinator, Lighthouse (kk/ru/en, mobile+desktop), `npm audit`, privacy grep. Fix what fails. → `fix: issues from automated checks` (`/log-ai debugging`)
+- [x] **9.1** Playwright e2e: navigation, language switch on every page, root redirect, mobile menu, 404, map (search/mode/reset/keyboard), reduced-motion (home marquee/pipeline/cursor static). → `test: e2e suite` (`/log-ai testing`) — Playwright 85 passed (desktop + mobile)
+- [ ] **9.2** Automated checks, outputs saved to `docs/testing/evidence/`: build, lint, typecheck, html-validate, linkinator, Lighthouse (kk/ru/en, mobile+desktop), `npm audit`, privacy grep. Fix what fails. → `fix: issues from automated checks` (`/log-ai debugging`) ⚠ Lighthouse partial: Home kk/ru 100 (en + host pending)
 - [ ] **9.3** 🧑 Manual browser check: Chrome, Firefox, Safari/iOS, Edge. Screenshots.
 - [ ] **9.4** 🧑 User test with one other person (tasks in OUTLINE §3.9) → record defects → 🤖 fix → retest. → `fix: user testing defects`
 
 ## Block 10 — Agentic review 🧑🤖 (T7)
-- [ ] **10.1** 🤖 Run the `reviewer` agent → findings in `docs/ai/agentic-review.md`. (`/log-ai review`)
-- [ ] **10.2** 🧑 Verify each important finding; decide ≥ 3 accepted, 1 corrected, 1 rejected, with reasons. → 🤖 apply → `fix: apply review findings`
+- [x] **10.1** 🤖 Run the `reviewer` agent → findings in `docs/ai/agentic-review.md`. (`/log-ai review`)
+- [ ] **10.2** 🧑 Verify each important finding; decide ≥ 3 accepted, 1 corrected, 1 rejected, with reasons. → 🤖 apply → `fix: apply review findings` ⚠ decisions proposed with evidence in agentic-review.md §4 (9/3/4/2) — student to confirm
 
 ## Block 11 — Release 🧑🤖 (T8)
 - [ ] **11.1** Final build → upload → full post-deploy check (every language × page, assets, map, mobile). Screenshots to `docs/launch/screenshots/`.
@@ -97,15 +97,15 @@
 - **Checkpoint #4 (quality review)** if it falls here: traceability + tests + review.
 
 ## Block 12 — Documentation 🤖 + 🧑 review (`/write-docs`, `docs/report/OUTLINE.md`)
-- [ ] **12.1** `/write-docs 1` folders, README, LICENSES
-- [ ] **12.2** `/write-docs 2` content inventory + risk assessment (T2)
-- [ ] **12.3** `/write-docs 3` sitemap, wireframes, architecture, ADRs, Mermaid diagrams (T3)
-- [ ] **12.4** `/write-docs 4` test plan + traceability + security review (T6)
-- [ ] **12.5** `/write-docs 5–6` agentic review doc + `03_AI_Evidence.md` (T7)
-- [ ] **12.6** `/write-docs 7` launch evidence + `04_Demo.txt` (T8)
-- [ ] **12.7** `/write-docs 8` reflection draft → 🧑 **rewrite it in your own words** (400–600 words)
-- [ ] **12.8** `/write-docs 9` assemble `01_Report.md`
-- [ ] **12.9** `/write-docs 10` slides → `05_presentation.pptx`
+- [x] **12.1** `/write-docs 1` folders, README, LICENSES
+- [x] **12.2** `/write-docs 2` content inventory + risk assessment (T2)
+- [x] **12.3** `/write-docs 3` sitemap, wireframes, architecture, ADRs, Mermaid diagrams (T3)
+- [x] **12.4** `/write-docs 4` test plan + traceability + security review (T6)
+- [x] **12.5** `/write-docs 5–6` agentic review doc + `03_AI_Evidence.md` (T7)
+- [x] **12.6** `/write-docs 7` launch evidence + `04_Demo.txt` (T8)
+- [ ] **12.7** `/write-docs 8` reflection draft → 🧑 **rewrite it in your own words** (400–600 words) ⚠ draft in docs/launch/reflection.md — rewrite in own words
+- [x] **12.8** `/write-docs 9` assemble `01_Report.md`
+- [x] **12.9** `/write-docs 10` slides → `05_presentation.pptx` — `submission/05_presentation.pptx` (10 slides, `npm run docs:slides`)
 - [ ] **12.10** 🧑 Resolve every `[[STUDENT]]`, fill the checkpoint table below.
 
 ## Block 13 — Submit 🧑 (Sun 6 Dec, before 23:59)

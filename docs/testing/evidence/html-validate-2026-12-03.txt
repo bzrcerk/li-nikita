@@ -1,0 +1,113 @@
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/en/index.html
+  1:2516  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7529  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/kk/index.html
+  1:2554  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7573  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/ru/index.html
+  1:2542  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7554  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/en/beyond/index.html
+  1:2345  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7379  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/en/contact/index.html
+  1:2425   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7462   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:12596  error  "aria-label" is strictly allowed but is not recommended to be used on this element          aria-label-misuse
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/en/education/index.html
+  1:2463   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7506   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:18713  error  Prefer to use the native <select> element                                                   prefer-native-element
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/en/experience/index.html
+  1:2419  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7465  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/en/plans/index.html
+  1:2318  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7349  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/en/projects/index.html
+  1:2352  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7392  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/kk/beyond/index.html
+  1:2347  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7387  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/kk/contact/index.html
+  1:2448   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7491   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:12619  error  "aria-label" is strictly allowed but is not recommended to be used on this element          aria-label-misuse
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/kk/education/index.html
+  1:2493   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7542   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:18781  error  Prefer to use the native <select> element                                                   prefer-native-element
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/kk/experience/index.html
+  1:2426  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7478  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/kk/plans/index.html
+  1:2331  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7368  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/kk/projects/index.html
+  1:2357  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7403  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/ru/beyond/index.html
+  1:2339  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7372  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/ru/contact/index.html
+  1:2437   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7473   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:12607  error  "aria-label" is strictly allowed but is not recommended to be used on this element          aria-label-misuse
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/ru/education/index.html
+  1:2486   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7528   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:18769  error  Prefer to use the native <select> element                                                   prefer-native-element
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/ru/experience/index.html
+  1:2414  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7459  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/ru/plans/index.html
+  1:2324  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7354  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/ru/projects/index.html
+  1:2341  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7380  error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/en/education/map/index.html
+  1:2496   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7531   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:12059  error  Prefer to use the native <select> element                                                   prefer-native-element
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/kk/education/map/index.html
+  1:2512   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7553   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:12095  error  Prefer to use the native <select> element                                                   prefer-native-element
+
+/Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1/out/ru/education/map/index.html
+  1:2495   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:7529   error  Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)  unique-landmark
+  1:12062  error  Prefer to use the native <select> element                                                   prefer-native-element
+
+✖ 57 problems (57 errors, 0 warnings)
+
+More information:
+  https://html-validate.org/rules/unique-landmark.html
+  https://html-validate.org/rules/aria-label-misuse.html
+  https://html-validate.org/rules/prefer-native-element.html
+

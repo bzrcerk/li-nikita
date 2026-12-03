@@ -1,0 +1,41 @@
+%% Component diagram: real FSD slices (from `ls src/*`) and allowed dependencies (downward only)
+flowchart TB
+  subgraph APP["app/ (routing)"]
+    R0["(root)/ layout + page"]
+    RL["[lang]/layout"]
+    RP["[lang]/*/page ×8"]
+    NF["global-not-found"]
+  end
+  subgraph PAGES["src/pages"]
+    P1[home] --- P2[education] --- P3[experience] --- P4[projects]
+    P5[beyond] --- P6[plans] --- P7[contact] --- P8[choose-language] --- P9[not-found]
+  end
+  subgraph WIDGETS["src/widgets"]
+    W1[site-header] --- W2[site-footer] --- W3[prerequisite-map]
+  end
+  subgraph FEATURES["src/features"]
+    F1[switch-language] --- F2[toggle-theme] --- F3[course-search] --- F4[graph-mode-toggle] --- F5[graph-zoom]
+  end
+  subgraph ENTITIES["src/entities"]
+    E1[education] --- E2[subject] --- E3[experience] --- E4[project] --- E5[activity] --- E6[contact]
+  end
+  subgraph SHARED["src/shared"]
+    S1[i18n] --- S2[config] --- S3[ui / Icon] --- S4[lib / fill]
+  end
+
+  APP --> PAGES
+  PAGES --> WIDGETS
+  PAGES --> FEATURES
+  PAGES --> ENTITIES
+  WIDGETS --> FEATURES
+  WIDGETS --> ENTITIES
+  FEATURES --> ENTITIES
+  ENTITIES --> SHARED
+  FEATURES --> SHARED
+  WIDGETS --> SHARED
+  PAGES --> SHARED
+  APP --> SHARED
+
+  W1 -. uses .-> F1 & F2
+  W3 -. uses .-> F3 & F4 & F5
+  W3 -. reads .-> E2

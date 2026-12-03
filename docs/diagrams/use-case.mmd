@@ -1,0 +1,26 @@
+%% Use-case diagram (Mermaid has no native use-case type: actors = stadium nodes, use cases = rounded nodes)
+flowchart LR
+  Visitor([Visitor])
+  Recruiter([Recruiter])
+  Teacher([Teacher])
+  Admin([Student-admin])
+
+  subgraph Site["Personal website (static, kk/ru/en)"]
+    UC1(View Home and sections)
+    UC2(Switch language)
+    UC3(Toggle light/dark theme)
+    UC4(Explore prerequisite map)
+    UC5(Search a course)
+    UC6(Open project source link)
+    UC7(Contact via email/Telegram)
+    UC8(Read privacy statement)
+    UC9(Check required TSIS content)
+  end
+  UC10(Build, test and deploy a release)
+
+  Visitor --- UC1 & UC2 & UC3 & UC4 & UC7 & UC8
+  Recruiter --- UC1 & UC6 & UC7
+  Teacher --- UC9 & UC4 & UC2
+  Admin --- UC10
+  UC4 -. includes .-> UC5
+  UC9 -. includes .-> UC1
