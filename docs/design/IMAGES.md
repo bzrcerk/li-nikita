@@ -17,11 +17,11 @@ Release check: `grep -rn "ImagePlaceholder" src/pages src/widgets` must be empty
 ## Manifest
 | ID | Page / section | Purpose | Ratio · min px | Path | Alt (en) | Alt (ru) | Alt (kk) | Owner / permission | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| IMG-01 | Home / hero | Portrait or hero background | 4/5 · 800×1000 | public/images/home/hero.webp | | | | Nikita, own | needed |
+| IMG-01 | Home / hero | Portrait | 800×1070 | public/images/home/hero.webp | Portrait of Nikita Li in a dark suit and red tie | Портрет Никиты Ли в тёмном костюме и красном галстуке | Никита Лидің қара костюм мен қызыл галстуктағы портреті | Nikita, own | done |
 | IMG-02 | Home / hero | ~~Parallax layers~~: not needed, the layers are CSS/SVG (MOTION.md) | — | — | — | — | — | — | n/a |
-| IMG-03 | Projects / HabitFlow | Screenshot | 16/10 · 1600×1000 | public/images/projects/habitflow.webp | | | | own | needed |
-| IMG-04 | Projects / this site | Screenshot | 16/10 · 1600×1000 | public/images/projects/site.webp | | | | own | needed |
-| IMG-05 | Beyond | Hobby photo(s) | 4/3 · 1200×900 | public/images/beyond/*.webp | | | | | needed |
-| IMG-06 | Meta | Open Graph image | 1200×630 | public/og.png | — | — | — | own | needed |
+| IMG-03 | Projects / HabitFlow | Screenshot | 16/10 · 1600×1000 | public/images/projects/habitflow.webp | | | | own | dropped (Nikita, 2026-12-03: no more images) |
+| IMG-04 | Projects / this site | Screenshot | 16/10 · 1600×1000 | public/images/projects/site.webp | | | | own | dropped (Nikita, 2026-12-03: no more images) |
+| IMG-05 | Beyond | Hobby photo(s) | 4/3 · 1200×900 | public/images/beyond/*.webp | | | | | dropped (Nikita, 2026-12-03: no more images) |
+| IMG-06 | Meta | Open Graph image | 1200×630 | public/og.png | — | — | — | own | dropped (Nikita, 2026-12-03: no more images) |
 
 Add rows as pages need them. Decorative images use `alt=""` and say "decorative".

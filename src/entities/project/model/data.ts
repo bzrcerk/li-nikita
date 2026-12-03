@@ -8,8 +8,8 @@ export type Project = {
   layers: { name: Localized<string>; stack: string[] }[];
   /** Public source code only. */
   repo?: string;
-  /** Registered in docs/design/IMAGES.md; shown as ImagePlaceholder until the file exists. */
-  image?: { id: string; alt: Localized<string> };
+  /** Shown in the "Selected projects" strip on Home. */
+  featured?: true;
 };
 
 export const projects: Project[] = [
@@ -29,21 +29,14 @@ export const projects: Project[] = [
       { name: { en: "Data", ru: "Данные", kk: "Деректер" }, stack: ["Django ORM", "SQLite"] },
     ],
     repo: "https://github.com/bzrcerk/HabitTracker-FullStack",
-    image: {
-      id: "IMG-03",
-      alt: {
-        en: "HabitFlow interface with the habit list and to-do planner",
-        ru: "Интерфейс HabitFlow со списком привычек и планировщиком задач",
-        kk: "Әдеттер тізімі мен тапсырмалар жоспарлаушысы бар HabitFlow интерфейсі",
-      },
-    },
+    featured: true,
   },
   {
     name: "University Management System",
     description: {
-      en: "Team console application that models a university and demonstrates OOP principles.",
-      ru: "Командное консольное приложение, моделирующее университет и демонстрирующее принципы ООП.",
-      kk: "Университетті модельдейтін және ОБП қағидаларын көрсететін командалық консольдік қосымша.",
+      en: "Team console application that models a university and demonstrates OOP principles. My role: team lead, lead developer and code reviewer.",
+      ru: "Командное консольное приложение, моделирующее университет и демонстрирующее принципы ООП. Моя роль: тимлид, ведущий разработчик и ревьюер кода.",
+      kk: "Университетті модельдейтін және ОБП қағидаларын көрсететін командалық консольдік қосымша. Менің рөлім: тимлид, жетекші әзірлеуші және код ревьюері.",
     },
     type: { en: "Team console app", ru: "Командное консольное приложение", kk: "Командалық консольдік қосымша" },
     layers: [
@@ -69,14 +62,7 @@ export const projects: Project[] = [
       { name: { en: "Design tokens", ru: "Дизайн-токены", kk: "Дизайн токендері" }, stack: ["Tailwind CSS"] },
       { name: { en: "Static export", ru: "Статический экспорт", kk: "Статикалық экспорт" }, stack: ["Apache", "HTTPS"] },
     ],
-    image: {
-      id: "IMG-04",
-      alt: {
-        en: "Home page of this website",
-        ru: "Главная страница этого сайта",
-        kk: "Осы сайттың басты беті",
-      },
-    },
+    featured: true,
     // repo: add once the GitHub repo is public
   },
 ];

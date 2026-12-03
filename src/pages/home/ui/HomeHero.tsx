@@ -1,12 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/entities/project";
 import { pagePath, type Dictionary, type Locale } from "@/shared/i18n";
-import { Container, Icon, ImagePlaceholder } from "@/shared/ui";
+import { Container, Icon } from "@/shared/ui";
 import { BlueprintCursor } from "./BlueprintCursor";
 
-const featured = projects.filter((p) => p.image);
+const featured = projects.filter((p) => p.featured);
 
-/** First screen: name + program, CTA, parallax visual (IMG-02), featured projects strip. */
+/** First screen: name + program, CTA, portrait (IMG-01), featured projects strip. */
 export function HomeHero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const projectsHref = pagePath(lang, "projects");
 
@@ -55,7 +56,14 @@ export function HomeHero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           </div>
 
           <div className="parallax [--parallax-shift:100px] md:absolute md:inset-y-0 md:right-0 md:w-[45%]">
-            <ImagePlaceholder id="IMG-02" className="aspect-4/3 w-full md:aspect-auto md:h-full" />
+            <Image
+              preload
+              src="/images/home/hero.webp"
+              alt={dict.home.photoAlt}
+              width={800}
+              height={1070}
+              className="aspect-4/3 w-full object-cover object-top md:aspect-auto md:h-full"
+            />
           </div>
         </div>
 
@@ -65,14 +73,6 @@ export function HomeHero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             {featured.map((project) => (
               <li key={project.name} className="sm:pr-4 sm:last:pr-0 sm:[&:not(:first-child)]:pl-4">
                 <Link href={projectsHref} className="group flex items-center gap-4">
-                  {project.image && (
-                    <ImagePlaceholder
-                      id={project.image.id}
-                      ratio="16/10"
-                      alt={project.image.alt[lang]}
-                      className="w-28 shrink-0 sm:w-36"
-                    />
-                  )}
                   <span className="text-lg leading-snug font-semibold text-balance">{project.name}</span>
                   <Icon
                     name="arrowRight"

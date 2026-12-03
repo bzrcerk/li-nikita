@@ -34,6 +34,17 @@ const pe: Subject = {
   },
 };
 
+const elective = (n: number, credits = 5): Subject => ({
+  code: null,
+  name: { en: `Elective ${n}`, ru: `Элективный курс ${n}`, kk: `Элективті пән ${n}` },
+  credits,
+  description: {
+    en: "Elective course, not chosen yet.",
+    ru: "Курс по выбору, ещё не выбран.",
+    kk: "Таңдау бойынша пән, әлі таңдалмаған.",
+  },
+});
+
 export const semesters: Semester[] = [
   {
     number: 1,
@@ -224,7 +235,7 @@ export const semesters: Semester[] = [
         },
       },
       {
-        code: "CSCI3112",
+        code: "CSCI3114",
         name: {
           en: "Operating Systems and System Programming",
           ru: "Операционные системы и системное программирование",
@@ -253,10 +264,14 @@ export const semesters: Semester[] = [
         },
       },
       {
-        code: null,
-        name: { en: "Elective 1: TODO_CONTENT", ru: "Элективный курс 1: TODO_CONTENT", kk: "Элективті пән 1: TODO_CONTENT" },
+        code: "INFS1203",
+        name: { en: "Ethical Digital Design", ru: "Этичный цифровой дизайн", kk: "Этикалық цифрлық дизайн" },
         credits: 5,
-        description: { en: "TODO_CONTENT", ru: "TODO_CONTENT", kk: "TODO_CONTENT" },
+        description: {
+          en: "Elective: designing digital products with accessibility, privacy and user wellbeing in mind.",
+          ru: "Элективный курс: проектирование цифровых продуктов с учётом доступности, приватности и благополучия пользователей.",
+          kk: "Элективті пән: қолжетімділікті, құпиялылықты және пайдаланушылардың әл-ауқатын ескеріп цифрлық өнімдерді жобалау.",
+        },
       },
       kazakh,
       pe,
@@ -298,10 +313,18 @@ export const semesters: Semester[] = [
         },
       },
       {
-        code: null,
-        name: { en: "Elective 2: TODO_CONTENT", ru: "Элективный курс 2: TODO_CONTENT", kk: "Элективті пән 2: TODO_CONTENT" },
+        code: "INFT1307",
+        name: {
+          en: "Mobile App Development with Flutter 1",
+          ru: "Разработка мобильных приложений на Flutter 1",
+          kk: "Flutter-де мобильді қосымшалар әзірлеу 1",
+        },
         credits: 5,
-        description: { en: "TODO_CONTENT", ru: "TODO_CONTENT", kk: "TODO_CONTENT" },
+        description: {
+          en: "Elective: cross-platform mobile apps with Flutter and Dart — widgets, state and navigation.",
+          ru: "Элективный курс: кроссплатформенные мобильные приложения на Flutter и Dart — виджеты, состояние, навигация.",
+          kk: "Элективті пән: Flutter және Dart-та кроссплатформалық мобильді қосымшалар — виджеттер, күй, навигация.",
+        },
       },
       {
         code: "CEEN2101",
@@ -334,16 +357,7 @@ export const semesters: Semester[] = [
     number: 6,
     status: "planned",
     subjects: [
-      {
-        code: null,
-        name: { en: "Elective 3", ru: "Элективный курс 3", kk: "Элективті пән 3" },
-        credits: 5,
-        description: {
-          en: "Elective course, not chosen yet.",
-          ru: "Курс по выбору, ещё не выбран.",
-          kk: "Таңдау бойынша пән, әлі таңдалмаған.",
-        },
-      },
+      elective(3),
       {
         code: "INFT2102",
         prerequisites: ["CSCI3115"],
@@ -359,26 +373,8 @@ export const semesters: Semester[] = [
           kk: "Желілік модельдер, TCP/IP, маршруттау және АТ қызметтерінің инфрақұрылымы.",
         },
       },
-      {
-        code: null,
-        name: { en: "Elective 4", ru: "Элективный курс 4", kk: "Элективті пән 4" },
-        credits: 5,
-        description: {
-          en: "Elective course, not chosen yet.",
-          ru: "Курс по выбору, ещё не выбран.",
-          kk: "Таңдау бойынша пән, әлі таңдалмаған.",
-        },
-      },
-      {
-        code: null,
-        name: { en: "Elective 5", ru: "Элективный курс 5", kk: "Элективті пән 5" },
-        credits: 5,
-        description: {
-          en: "Elective course, not chosen yet.",
-          ru: "Курс по выбору, ещё не выбран.",
-          kk: "Таңдау бойынша пән, әлі таңдалмаған.",
-        },
-      },
+      elective(4),
+      elective(5),
       {
         code: "CEEN2215",
         prerequisites: ["CEEN2101"],
@@ -394,14 +390,75 @@ export const semesters: Semester[] = [
           kk: "Жартылай өткізгіш құралдар, логикалық элементтер және цифрлық схемаларды жобалау.",
         },
       },
+      elective(6),
+    ],
+  },
+  {
+    number: 7,
+    status: "planned",
+    subjects: [
       {
-        code: null,
-        name: { en: "Elective 6", ru: "Элективный курс 6", kk: "Элективті пән 6" },
+        code: "INFT3105",
+        prerequisites: ["INFT2102"],
+        name: { en: "Cybersecurity Fundamentals", ru: "Основы кибербезопасности", kk: "Киберқауіпсіздік негіздері" },
         credits: 5,
         description: {
-          en: "Elective course, not chosen yet.",
-          ru: "Курс по выбору, ещё не выбран.",
-          kk: "Таңдау бойынша пән, әлі таңдалмаған.",
+          en: "Threats, cryptography basics, network security and secure development.",
+          ru: "Угрозы, основы криптографии, сетевая безопасность и безопасная разработка.",
+          kk: "Қауіптер, криптография негіздері, желілік қауіпсіздік және қауіпсіз әзірлеу.",
+        },
+      },
+      elective(7, 4),
+      elective(8),
+      {
+        code: "ACEN3134",
+        prerequisites: ["CEEN2101"],
+        name: { en: "IoT and Embedded Systems", ru: "IoT и встроенные системы", kk: "IoT және кірістірілген жүйелер" },
+        credits: 5,
+        description: {
+          en: "Microcontrollers, sensors and connected devices.",
+          ru: "Микроконтроллеры, датчики и подключённые устройства.",
+          kk: "Микроконтроллерлер, датчиктер және желіге қосылған құрылғылар.",
+        },
+      },
+      elective(9),
+      elective(10),
+      {
+        code: "PRA334",
+        name: { en: "Industrial Internship", ru: "Производственная практика", kk: "Өндірістік практика" },
+        credits: 5,
+        description: {
+          en: "Work placement at a company.",
+          ru: "Практика в компании.",
+          kk: "Компаниядағы практика.",
+        },
+      },
+    ],
+  },
+  {
+    number: 8,
+    status: "planned",
+    subjects: [
+      elective(11),
+      {
+        code: "PRA437",
+        name: { en: "Pre-diploma Internship", ru: "Преддипломная практика", kk: "Дипломалды практика" },
+        credits: 8,
+        description: {
+          en: "Internship focused on the diploma project.",
+          ru: "Практика, посвящённая дипломному проекту.",
+          kk: "Дипломдық жобаға арналған практика.",
+        },
+      },
+      elective(12),
+      {
+        code: "IA1504",
+        name: { en: "Final Attestation", ru: "Итоговая аттестация", kk: "Қорытынды аттестаттау" },
+        credits: 8,
+        description: {
+          en: "Diploma project defence.",
+          ru: "Защита дипломного проекта.",
+          kk: "Дипломдық жобаны қорғау.",
         },
       },
     ],
