@@ -1,0 +1,43 @@
+## Before npm audit fix
+# npm audit report
+
+glob  9.0.0 - 14.0.5
+Severity: moderate
+Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern` - https://github.com/advisories/GHSA-qxr8-q827-836c
+Depends on vulnerable versions of minimatch
+fix available via `npm audit fix`
+node_modules/glob
+
+minimatch  7.0.0 - 11.0.7
+Severity: moderate
+minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+fix available via `npm audit fix`
+node_modules/glob/node_modules/minimatch
+
+2 moderate severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+
+## After npm audit fix
+# npm audit report
+
+glob  9.0.0 - 14.0.5
+Severity: moderate
+Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern` - https://github.com/advisories/GHSA-qxr8-q827-836c
+Depends on vulnerable versions of minimatch
+fix available via `npm audit fix`
+node_modules/glob
+
+minimatch  7.0.0 - 11.0.7
+Severity: moderate
+minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+fix available via `npm audit fix`
+node_modules/glob/node_modules/minimatch
+
+2 moderate severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix

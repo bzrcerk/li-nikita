@@ -2,8 +2,8 @@ import type { Dictionary } from "@/shared/i18n";
 import type { IconName } from "@/shared/ui";
 
 export const siteConfig = {
-  // Set to the InfinityFree subdomain on deploy (TODO Iteration 2); used for canonical/hreflang URLs.
-  url: "https://TODO_CONTENT.example.com",
+  // InfinityFree free subdomain; used for canonical/hreflang URLs.
+  url: "https://nikita-dev.page.gd",
 };
 
 /** Header order. */
@@ -13,6 +13,7 @@ export const contacts = {
   email: "lnikbzr@gmail.com",
   telegram: "https://t.me/gimglnl",
   github: "https://github.com/bzrcerk",
+  instagram: "https://www.instagram.com/bzrgimglnl/",
 };
 
 /** Skill name + icon from the shared Icon map. */
@@ -20,6 +21,8 @@ export const skills: readonly { name: string; icon: IconName }[] = [
   { name: "TypeScript", icon: "typescript" },
   { name: "JavaScript", icon: "javascript" },
   { name: "React", icon: "react" },
+  { name: "React Native", icon: "react" },
+  { name: "Next.js", icon: "nextjs" },
   { name: "Angular", icon: "angular" },
   { name: "HTML/CSS", icon: "html" },
   { name: "Tailwind CSS", icon: "tailwind" },
@@ -31,6 +34,9 @@ export const skills: readonly { name: string; icon: IconName }[] = [
   { name: "PostgreSQL", icon: "postgresql" },
   { name: "MySQL", icon: "mysql" },
   { name: "Git/GitHub", icon: "git" },
+  { name: "GitLab CI/CD", icon: "gitlab" },
+  { name: "Jira", icon: "jira" },
+  { name: "Notion", icon: "notion" },
   { name: "OOP", icon: "oop" },
   { name: "SOLID", icon: "solid" },
   { name: "Design patterns", icon: "patterns" },

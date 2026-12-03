@@ -1,5 +1,6 @@
 import { teachingResults } from "@/entities/experience";
 import type { Dictionary } from "@/shared/i18n";
+import { fill } from "@/shared/lib";
 
 /** Stat tiles + one dot per student; hovering a legend item highlights its group. */
 export function TeachingResults({ t }: { t: Dictionary["experience"]["teaching"] }) {
@@ -7,7 +8,7 @@ export function TeachingResults({ t }: { t: Dictionary["experience"]["teaching"]
   const stats = [
     { value: `≈${students}`, label: t.students },
     { value: `≈${grants}`, label: t.grants, accent: true },
-    { value: `${minScore}+`, label: t.rest.replace("{max}", String(maxScore)) },
+    { value: `${minScore}+`, label: fill(t.rest, { max: maxScore }) },
   ];
 
   return (

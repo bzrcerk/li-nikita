@@ -1,0 +1,25 @@
+Student: Nikita Li
+Course: Software Engineering, KBTU (Computer Technology and Software, 2024–2028)
+Project: TSIS #01 — Vibe-Coded Personal Website
+
+Public URL: https://nikita-dev.page.gd/
+Languages: https://nikita-dev.page.gd/kk/   https://nikita-dev.page.gd/ru/   https://nikita-dev.page.gd/en/
+Repository: https://github.com/bzrcerk/li-nikita
+Vibe-coding platform: Claude Code (Anthropic CLI agent) and Claude.ai. Model: Claude Opus 5.5
+
+Final commit: [[STUDENT: git rev-parse HEAD]]   Tag: v1.0.0   Launch date: [[STUDENT: 2026-12-0X]]
+Test credentials: none (no login implemented; the site is public and read-only by design)
+
+How to check quickly:
+- Open / and you are redirected to your browser language (kk/ru/en); without JS, pick a language from the links.
+- Switch the language with ҚАЗ / РУС / ENG on any page; you stay on the same page.
+- Education → Prerequisite map: select a course, switch Prerequisites/Unlocks, search in any language, zoom, Reset.
+- /en/nope/ shows the trilingual 404 page.
+
+Known limitations:
+- Static hosting (InfinityFree free plan): no server code; the language redirect on / needs JavaScript (plain links are shown otherwise).
+- The free host can be slow or briefly unavailable (an outage of the control panel and FTP was recorded on 2026-12-03).
+- The job duration on the Experience page and the footer year are computed at build time and refresh on each re-deploy.
+- Electives for semesters 6–8 are not chosen yet and are shown as "Elective N".
+- Security headers in .htaccess apply only if the host enables mod_headers.
+- Personal data is minimal by design: no phone, address, date of birth or grades are published.

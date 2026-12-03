@@ -1,0 +1,136 @@
+
+ RUN  v5.1.2 /Users/bzrcerk/Desktop/University/Semester 5/Software/tsis-1
+
+ ✓ tests/unit/lib.test.ts > course search ignores case, diacritics, Kazakh letters and dashes (AC-19) 1ms
+ ✓ tests/unit/lib.test.ts > fill replaces known placeholders and keeps unknown ones 0ms
+ ✓ tests/unit/lib.test.ts > months counts both ends and handles ongoing jobs 1ms
+ ✓ tests/unit/privacy.test.ts > src/app/styles/globals.css has no private data or placeholders 2ms
+ ✓ tests/unit/privacy.test.ts > src/entities/activity/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/contact/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/education/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/experience/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/project/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/subject/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/course-search/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/graph-mode-toggle/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/graph-zoom/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/switch-language/config.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/switch-language/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/toggle-theme/config.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/toggle-theme/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/beyond/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/choose-language/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/contact/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/education/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/experience/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/home/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/not-found/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/plans/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/projects/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/config/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/config/site.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/i18n/config.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/i18n/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/i18n/lib.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/lib/fill.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/lib/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/ui/Container.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/ui/ExternalLink.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/ui/PageHeader.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/ui/Section.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/ui/Tag.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/ui/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/prerequisite-map/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/site-footer/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/site-header/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/activity/model/data.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/activity/ui/ActivityList.tsx has no private data or placeholders 1ms
+ ✓ tests/unit/privacy.test.ts > src/entities/contact/model/data.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/education/model/data.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/experience/model/data.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/experience/ui/Timeline.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/project/model/data.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/project/ui/ProjectSheet.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/subject/lib/graph.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/subject/lib/progress.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/subject/model/data.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/subject/model/types.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/entities/subject/ui/SemesterList.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/course-search/lib/normalize.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/course-search/ui/CourseSearch.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/graph-mode-toggle/ui/GraphModeToggle.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/graph-zoom/model/usePanZoom.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/graph-zoom/ui/ZoomControls.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/switch-language/ui/LanguageSwitcher.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/switch-language/ui/LocaleRedirect.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/features/toggle-theme/ui/ThemeToggle.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/beyond/ui/BeyondPage.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/beyond/ui/HobbyTiles.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/beyond/ui/OfferTickets.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/choose-language/ui/ChooseLanguagePage.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/contact/ui/ContactPage.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/contact/ui/CopyEmail.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/contact/ui/LocalTime.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/education/lib/mapLabels.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/education/ui/EducationMapPage.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/education/ui/EducationPage.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/experience/ui/ExperienceChart.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/experience/ui/ExperiencePage.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/experience/ui/HftAreas.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/experience/ui/TeachingResults.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/home/ui/BlueprintCursor.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/home/ui/HomeHero.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/home/ui/HomePage.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/home/ui/MotionPause.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/not-found/ui/NotFoundPage.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/plans/ui/PlansPage.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/pages/projects/ui/ProjectsPage.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/i18n/dictionaries/en.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/i18n/dictionaries/kk.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/i18n/dictionaries/ru.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/ui/icon/Icon.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/shared/ui/icon/index.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/prerequisite-map/model/layout.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/prerequisite-map/ui/DetailsPanel.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/prerequisite-map/ui/ListView.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/prerequisite-map/ui/PrerequisiteMap.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/prerequisite-map/ui/labels.ts has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/site-footer/ui/SiteFooter.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/site-header/ui/MobileNav.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/site-header/ui/NavLinks.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > src/widgets/site-header/ui/SiteHeader.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/global-not-found.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/(root)/layout.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/(root)/page.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/[lang]/layout.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/[lang]/page.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/[lang]/beyond/page.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/[lang]/contact/page.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/[lang]/education/page.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/[lang]/experience/page.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/[lang]/plans/page.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/[lang]/projects/page.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/privacy.test.ts > app/[lang]/education/map/page.tsx has no private data or placeholders 0ms
+ ✓ tests/unit/i18n.test.ts > locale matching (FR-10, AC-05/06) > isLocale accepts only kk/ru/en 1ms
+ ✓ tests/unit/i18n.test.ts > locale matching (FR-10, AC-05/06) > saved choice wins, then browser languages, then the default 0ms
+ ✓ tests/unit/i18n.test.ts > locale matching (FR-10, AC-05/06) > page paths keep the trailing slash for static hosting 0ms
+ ✓ tests/unit/i18n.test.ts > dictionaries (NFR-07) > ru has exactly the keys of en 1ms
+ ✓ tests/unit/i18n.test.ts > dictionaries (NFR-07) > kk has exactly the keys of en 0ms
+ ✓ tests/unit/i18n.test.ts > dictionaries (NFR-07) > en has no empty strings or placeholders 2ms
+ ✓ tests/unit/i18n.test.ts > dictionaries (NFR-07) > ru has no empty strings or placeholders 1ms
+ ✓ tests/unit/i18n.test.ts > dictionaries (NFR-07) > kk has no empty strings or placeholders 1ms
+ ✓ tests/unit/i18n.test.ts > dictionaries (NFR-07) > Kazakh dictionary uses Kazakh-specific letters 0ms
+ ✓ tests/unit/graph.test.ts > AC-17: prerequisites of CSCI2105 1ms
+ ✓ tests/unit/graph.test.ts > AC-18: CSCI1102 unlocks 0ms
+ ✓ tests/unit/graph.test.ts > transitive chains 0ms
+ ✓ tests/unit/graph.test.ts > direct links 0ms
+ ✓ tests/unit/graph.test.ts > every prerequisite points to a course in the plan 0ms
+ ✓ tests/unit/graph.test.ts > cycles terminate and exclude the start course 0ms
+ ✓ tests/unit/graph.test.ts > ECTS per semester match the KBTU study plan (240 in total) 0ms
+ ✓ tests/unit/graph.test.ts > course codes are unique 0ms
+
+ Test Files  4 passed (4)
+      Tests  127 passed (127)
+   Start at  23:11:26
+   Duration  183ms (import 61%, transform 24%, tests 11%, worker 4%)
+

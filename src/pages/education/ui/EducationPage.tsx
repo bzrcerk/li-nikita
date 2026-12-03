@@ -5,6 +5,7 @@ import { pagePath, type Dictionary, type Locale } from "@/shared/i18n";
 import { Container, Icon, PageHeader, Section } from "@/shared/ui";
 import { PrerequisiteMap } from "@/widgets/prerequisite-map";
 import { mapLabels } from "../lib/mapLabels";
+import { fill } from "@/shared/lib";
 
 const sectionTitle = "mb-6 font-mono text-sm tracking-widest text-muted uppercase";
 const card = "rounded-2xl border border-line bg-paper-2 p-6";
@@ -56,7 +57,7 @@ export function EducationPage({ lang, dict }: { lang: Locale; dict: Dictionary }
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-[2fr_1fr_1fr]">
           <div className={`${card} col-span-2 sm:col-span-1`}>
             <p className="text-2xl font-semibold">
-              {t.overview.current.replace("{n}", String(current)).replace("{total}", String(totalSemesters))}
+              {fill(t.overview.current, { n: current, total: totalSemesters })}
             </p>
             {/* Decorative: the sentence above carries the same information. */}
             <div aria-hidden="true" className="mt-4 flex gap-1.5">

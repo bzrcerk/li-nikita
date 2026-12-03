@@ -23,7 +23,7 @@ function Stop({ item, lang, label }: { item: Activity; lang: Locale; label?: str
 function Pin({ now }: { now?: boolean }) {
   return (
     <span aria-hidden="true" className="absolute top-6 -left-8 flex size-4 -translate-x-1/2 items-center justify-center">
-      {now && <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" />}
+      {now && <span className="absolute inset-0 animate-ping-3 rounded-full bg-accent opacity-60" />}
       <span className={`relative size-3 rounded-full ring-4 ring-paper ${now ? "bg-accent" : "border-2 border-accent bg-paper"}`} />
     </span>
   );

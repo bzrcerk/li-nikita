@@ -43,3 +43,9 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# local only: original photo and the course brief (not part of the site)
+/design/
+/docs/*.pdf
+# deploy archive, rebuilt from out/
+site.zip

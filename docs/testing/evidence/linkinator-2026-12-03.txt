@@ -1,0 +1,96 @@
+→ crawling http://localhost:4173/
+[200] http://localhost:4173/
+[200] http://localhost:4173/_next/static/chunks/2ax839bkcnatk.css
+[200] http://localhost:4173/_next/static/chunks/1pcw6gskne7pf.js
+[200] http://localhost:4173/_next/static/chunks/1wnov70f88xjy.js
+[200] http://localhost:4173/_next/static/chunks/2_8p2-1bdqib-.js
+[200] http://localhost:4173/_next/static/chunks/3qfy96eoyh-ek.js
+[200] http://localhost:4173/_next/static/chunks/turbopack-2u1d16houkiyo.js
+[200] http://localhost:4173/_next/static/chunks/2esgz1-686yyd.js
+[200] http://localhost:4173/favicon.ico?favicon.117ezoe8m31dk.ico
+[200] http://localhost:4173/_next/static/chunks/1wfhxniznukkf.js
+[200] http://localhost:4173/kk/
+[200] http://localhost:4173/_next/static/chunks/0c98xzjfks9hq.js
+[200] http://localhost:4173/en/
+[200] http://localhost:4173/ru/
+[200] http://localhost:4173/_next/static/chunks/092r-mewpaf3q.js
+[200] http://localhost:4173/_next/static/chunks/0cz1d0mv5g_q7.js
+[200] http://localhost:4173/images/home/hero.webp
+[200] http://localhost:4173/_next/static/chunks/06uaig0i5re55.js
+[200] http://localhost:4173/_next/static/chunks/1-sstnbx8cgud.js
+[200] http://localhost:4173/kk/beyond/
+[200] http://localhost:4173/kk/plans/
+[200] http://localhost:4173/kk/contact/
+[200] http://localhost:4173/en/beyond/
+[200] http://localhost:4173/kk/projects/
+[200] http://localhost:4173/kk/experience/
+[200] http://localhost:4173/kk/education/
+[200] http://localhost:4173/en/plans/
+[200] http://localhost:4173/kk/education/map/
+[200] http://localhost:4173/en/experience/
+[200] http://localhost:4173/en/projects/
+[200] http://localhost:4173/en/education/
+[200] http://localhost:4173/en/education/map/
+[200] http://localhost:4173/en/contact/
+[200] http://localhost:4173/ru/beyond/
+[200] http://localhost:4173/ru/projects/
+[200] http://localhost:4173/ru/experience/
+[200] http://localhost:4173/ru/contact/
+[200] http://localhost:4173/ru/plans/
+[200] http://localhost:4173/ru/education/map/
+[200] http://localhost:4173/ru/education/
+[200] http://localhost:4173/_next/static/chunks/1qm452forsmvz.js
+[200] http://localhost:4173/_next/static/chunks/1kfa3nwg0ovnl.js
+[200] http://localhost:4173/_next/static/chunks/1gsi78jbc4-_a.js
+
+  [200] http://localhost:4173/
+http://localhost:4173/
+  [200] http://localhost:4173/_next/static/chunks/2ax839bkcnatk.css
+  [200] http://localhost:4173/_next/static/chunks/1pcw6gskne7pf.js
+  [200] http://localhost:4173/_next/static/chunks/1wnov70f88xjy.js
+  [200] http://localhost:4173/_next/static/chunks/2_8p2-1bdqib-.js
+  [200] http://localhost:4173/_next/static/chunks/3qfy96eoyh-ek.js
+  [200] http://localhost:4173/_next/static/chunks/turbopack-2u1d16houkiyo.js
+  [200] http://localhost:4173/_next/static/chunks/2esgz1-686yyd.js
+  [200] http://localhost:4173/favicon.ico?favicon.117ezoe8m31dk.ico
+  [200] http://localhost:4173/_next/static/chunks/1wfhxniznukkf.js
+  [200] http://localhost:4173/kk/
+  [200] http://localhost:4173/_next/static/chunks/0c98xzjfks9hq.js
+  [200] http://localhost:4173/en/
+  [200] http://localhost:4173/ru/
+  [200] http://localhost:4173/_next/static/chunks/092r-mewpaf3q.js
+  [200] http://localhost:4173/_next/static/chunks/0cz1d0mv5g_q7.js
+http://localhost:4173/kk/
+  [200] http://localhost:4173/images/home/hero.webp
+  [200] http://localhost:4173/_next/static/chunks/06uaig0i5re55.js
+  [200] http://localhost:4173/_next/static/chunks/1-sstnbx8cgud.js
+  [200] http://localhost:4173/kk/beyond/
+  [200] http://localhost:4173/kk/plans/
+  [200] http://localhost:4173/kk/contact/
+  [200] http://localhost:4173/kk/projects/
+  [200] http://localhost:4173/kk/experience/
+  [200] http://localhost:4173/kk/education/
+  [200] http://localhost:4173/kk/education/map/
+http://localhost:4173/en/
+  [200] http://localhost:4173/en/beyond/
+  [200] http://localhost:4173/en/plans/
+  [200] http://localhost:4173/en/experience/
+  [200] http://localhost:4173/en/projects/
+  [200] http://localhost:4173/en/education/
+  [200] http://localhost:4173/en/education/map/
+  [200] http://localhost:4173/en/contact/
+http://localhost:4173/ru/
+  [200] http://localhost:4173/ru/beyond/
+  [200] http://localhost:4173/ru/projects/
+  [200] http://localhost:4173/ru/experience/
+  [200] http://localhost:4173/ru/contact/
+  [200] http://localhost:4173/ru/plans/
+  [200] http://localhost:4173/ru/education/map/
+  [200] http://localhost:4173/ru/education/
+http://localhost:4173/kk/contact/
+  [200] http://localhost:4173/_next/static/chunks/1qm452forsmvz.js
+http://localhost:4173/kk/experience/
+  [200] http://localhost:4173/_next/static/chunks/1kfa3nwg0ovnl.js
+http://localhost:4173/kk/education/map/
+  [200] http://localhost:4173/_next/static/chunks/1gsi78jbc4-_a.js
+✓ Successfully scanned 43 links in 0.076 seconds.

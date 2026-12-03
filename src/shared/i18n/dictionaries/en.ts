@@ -48,6 +48,7 @@ export const en = {
     tagline: "Computer Technology and Software",
     cta: "View projects",
     featuredTitle: "Selected projects",
+    photoAlt: "Portrait of Nikita Li in a dark suit and red tie",
     role: "Fullstack developer · CS student",
     intro:
       "I study Computer Technology and Software at KBTU in Almaty and build web applications end to end — from the database and REST API to the interface.",
@@ -68,6 +69,7 @@ export const en = {
       contact: "Telegram, GitHub and email",
     },
     skillsTitle: "Skills",
+    pauseMotion: "Pause animation",
   },
   education: {
     lead: "Bachelor's studies at Kazakh-British Technical University.",
@@ -120,10 +122,10 @@ export const en = {
     chartLabel: "Work periods on a time axis; each bar links to its entry",
     timelineTitle: "Timeline",
     areas: {
-      backend: "Server side of the company's products: business logic and data for the web and mobile clients.",
-      mobile: "Features of the company's mobile app, from screens to the connection with the backend.",
-      frontend: "Web interfaces, including the company landing page that I built from scratch and shipped end to end.",
-      cicd: "Pipelines that build and deploy the code automatically (DevOps).",
+      backend: "Server side of the company's products: business logic and data for the web and mobile clients, built with Django and Django REST Framework.",
+      mobile: "Features of the company's mobile app, from screens to the connection with the backend, in React Native.",
+      frontend: "Web interfaces, including the company landing page that I built from scratch in Next.js and shipped end to end.",
+      cicd: "GitLab pipelines that build and deploy the code automatically (DevOps).",
     },
     teaching: {
       title: "Teaching results",
@@ -167,6 +169,7 @@ export const en = {
     ],
   },
   footer: { built: "Built with Next.js and Tailwind CSS." },
+  notFound: { title: "Page not found", text: "This page does not exist or has moved.", home: "Go to home" },
 };
 
 export type Dictionary = typeof en;

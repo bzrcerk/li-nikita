@@ -1,7 +1,7 @@
 import type { GraphMode } from "@/features/graph-mode-toggle";
 import type { Locale } from "@/shared/i18n";
 import { Icon, Tag } from "@/shared/ui";
-import { fill } from "../lib/fill";
+import { fill } from "@/shared/lib";
 import type { Layout, MapNode } from "../model/layout";
 import type { MapLabels } from "./labels";
 
@@ -38,7 +38,7 @@ export function DetailsPanel({
   ];
 
   return (
-    <aside
+    <section
       aria-labelledby={headingId}
       className="fixed inset-x-0 bottom-0 z-40 max-h-[50dvh] animate-rise overflow-y-auto rounded-t-2xl border-t border-line bg-paper-2 p-5 shadow-2xl md:absolute md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-72 md:rounded-2xl md:border md:shadow-lg"
     >
@@ -96,6 +96,6 @@ export function DetailsPanel({
           )}
         </section>
       ))}
-    </aside>
+    </section>
   );
 }

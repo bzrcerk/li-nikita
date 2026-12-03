@@ -1,6 +1,7 @@
 import type { Locale } from "@/shared/i18n";
 import { Icon, Tag } from "@/shared/ui";
 import type { Semester } from "../model/types";
+import { fill } from "@/shared/lib";
 
 /** One collapsible block per semester; only the current one starts open to keep the page short. */
 export function SemesterList({
@@ -17,10 +18,10 @@ export function SemesterList({
       {semesters.map(({ number, status, subjects }) => (
         <details key={number} open={status === "inProgress"} className="group reveal">
           <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 py-4 hover:text-accent [&::-webkit-details-marker]:hidden">
-            <h3 className="text-xl font-semibold">{labels.semester.replace("{n}", String(number))}</h3>
+            <h3 className="text-xl font-semibold">{fill(labels.semester, { n: number })}</h3>
             <Tag>{labels.status[status]}</Tag>
             <span className="font-mono text-xs text-muted">
-              {labels.courses.replace("{n}", String(subjects.length))} ·{" "}
+              {fill(labels.courses, { n: subjects.length })} ·{" "}
               {subjects.reduce((sum, s) => sum + s.credits, 0)} ECTS
             </span>
             <Icon name="chevronDown" size={20} className="ml-auto text-muted transition-transform group-open:rotate-180" />

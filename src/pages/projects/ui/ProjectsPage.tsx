@@ -13,7 +13,7 @@ export function ProjectsPage({ lang, dict }: { lang: Locale; dict: Dictionary })
           {projects.map((project, i) => (
             <li key={project.name}>
               <a href={`#p-0${i + 1}`} className="group flex gap-2 hover:text-accent">
-                <span className="text-accent">P-0{i + 1}</span>
+                <span className="text-accent">P-{String(i + 1).padStart(2, "0")}</span>
                 <span className="underline-offset-4 group-hover:underline">{project.name}</span>
               </a>
             </li>

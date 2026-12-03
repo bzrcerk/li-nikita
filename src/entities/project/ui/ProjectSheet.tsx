@@ -31,7 +31,7 @@ export function ProjectSheet({
 }) {
   const n = project.layers.length;
   const cells = [
-    [labels.dwg, `P-0${no}`],
+    [labels.dwg, `P-${String(no).padStart(2, "0")}`],
     [labels.type, project.type[lang]],
     [labels.layers, String(n)],
     [labels.sheet, `${no} / ${total}`],

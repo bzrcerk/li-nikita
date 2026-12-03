@@ -59,7 +59,7 @@ Create a **public** repo (teacher must see it), push, then commit after each TOD
 
 ## 6. Deploy to InfinityFree (free — don't buy anything)
 1. Register at infinityfree.com → create account → choose a free subdomain (e.g. `nikitali.free.nf` or `<studentID>.freedev.app`).
-2. Control panel → SSL → issue a free certificate for the subdomain, wait until active.
+2. SSL: free subdomains are covered by InfinityFree's system-wide certificate automatically; custom certificates are no longer issued for them (checked 2026-12-03).
 3. `npm run build` → contents of `out/` (not the folder itself) go into `htdocs/`.
 4. Upload via File Manager or FTP (FileZilla; credentials from the panel — never put them in the repo).
 5. Open `https://…/`, check every language, page, asset, mobile layout. Save screenshots.

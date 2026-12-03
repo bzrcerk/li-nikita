@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  // two root layouts ((root) and [lang]) → one global 404 page
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

@@ -6,7 +6,7 @@ import { CourseSearch, type CourseOption } from "@/features/course-search";
 import { GraphModeToggle, type GraphMode } from "@/features/graph-mode-toggle";
 import { usePanZoom, ZoomControls } from "@/features/graph-zoom";
 import type { Locale } from "@/shared/i18n";
-import { fill } from "../lib/fill";
+import { fill } from "@/shared/lib";
 import { buildLayout, edgePath, NODE, wrapName, type MapEdge, type MapNode } from "../model/layout";
 import { DetailsPanel } from "./DetailsPanel";
 import type { MapLabels } from "./labels";
@@ -73,9 +73,9 @@ export function PrerequisiteMap({
           id: n.id,
           code: n.subject.code,
           name: n.subject.name[lang],
-          hint: [n.subject.code, `S${n.semester.number}`].filter(Boolean).join(" · "),
+          hint: [n.subject.code, fill(t.semester, { n: n.semester.number })].filter(Boolean).join(" · "),
         })),
-    [lang],
+    [lang, t.semester],
   );
 
   // ?course=CSCI2105&mode=unlocks makes a view shareable; a static export can only read it on the client.

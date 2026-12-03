@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { Icon } from "@/shared/ui";
 import { NavLinks, type NavLink } from "./NavLinks";
 
@@ -12,10 +12,34 @@ export function MobileNav({
   labels: { nav: string; open: string; close: string };
 }) {
   const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  function onKeyDown(e: KeyboardEvent) {
+    if (!open) return;
+    if (e.key === "Escape") {
+      setOpen(false);
+      toggle.current?.focus();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    // Focus trap: Tab cycles between the toggle button and the menu links.
+    const items = root.current?.querySelectorAll<HTMLElement>("button, a[href]");
+    const first = items?.[0];
+    const last = items?.[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last?.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first?.focus();
+    }
+  }
 
   return (
-    <div className="lg:hidden" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
+    <div ref={root} className="lg:hidden" onKeyDown={onKeyDown}>
       <button
+        ref={toggle}
         type="button"
         aria-expanded={open}
         aria-controls="mobile-menu"

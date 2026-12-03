@@ -9,7 +9,14 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check:content": "! grep -rn TODO_CONTENT src",
-    "test": "playwright test"
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "preview": "serve out -l 4173 -c ../serve.json",
+    "check:html": "html-validate \"out/**/*.html\"",
+    "check:links": "linkinator http://localhost:4173/ --recurse --skip \"^(?!http://localhost:4173)\"",
+    "check:lighthouse": "lighthouse http://localhost:4173/en/ --only-categories=performance,accessibility,best-practices,seo --output=html --output-path=docs/testing/evidence/lighthouse-en.html --chrome-flags=--headless=new",
+    "docs:diagrams": "for f in docs/diagrams/*.mmd; do mmdc -q -i \"$f\" -o \"${f%.mmd}.svg\" -b white; done",
+    "docs:slides": "marp docs/presentation/slides.md --pptx --allow-local-files -o submission/05_presentation.pptx"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
@@ -21,14 +28,22 @@
     "react-icons": "^5.7.0"
   },
   "devDependencies": {
+    "@marp-team/marp-cli": "^4.5.1",
+    "@mermaid-js/mermaid-cli": "^12.2.0",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "html-validate": "^11.25.0",
+    "lighthouse": "^13.7.0",
+    "linkinator": "^8.1.0",
+    "md-to-pdf": "^5.2.5",
+    "serve": "^14.2.8",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

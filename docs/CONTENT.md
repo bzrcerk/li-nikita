@@ -13,7 +13,7 @@ Privacy class: **P** = public on site · **O** = omitted (never publish) · **?*
 | Phone | — | O |
 | Citizenship, work permit | — | O |
 | Car, driving licence | — | O |
-| Photo | provided later — see `docs/design/IMAGES.md` (own photo only) | ? |
+| Photo | Own portrait, `public/images/home/hero.webp` (IMG-01) | P (confirmed 2026-12-03) |
 
 ## Education
 | Item | Value | Class |
@@ -63,9 +63,9 @@ Russian — native · English — C1 · Kazakh — A2 · Korean — A2
 | Code | Subject | Cr |
 |---|---|---|
 | INFT2205 | Web Development | 6 |
-| CSCI3112 | Operating Systems and System Programming | 6 |
+| CSCI3114 | Operating Systems and System Programming | 6 |
 | CSCI2106 | Object-Oriented Programming and Design | 5 |
-| — | Elective 1: TODO_CONTENT (name) | 5 |
+| INFS1203 | Ethical Digital Design (elective) | 5 |
 | LAN1115… | Kazakh (Russian) Language | 5 |
 | PHE108 | Physical Education | 4 |
 
@@ -75,7 +75,7 @@ Russian — native · English — C1 · Kazakh — A2 · Korean — A2
 | HUM1102 | Philosophy | 5 |
 | MATH2111 | Differential Equations | 4 |
 | CSCI2208 | Software Engineering | 5 |
-| — | Elective 2: TODO_CONTENT (name) | 5 |
+| INFT1307 | Mobile App Development with Flutter 1 (elective) | 5 |
 | CEEN2101 | Foundations of Electrical Engineering 1 | 5 |
 | CSCI3115 | Computer Architecture | 5 |
 
@@ -89,7 +89,9 @@ Russian — native · English — C1 · Kazakh — A2 · Korean — A2
 | CEEN2215 | Electronics and Digital Design | 5 |
 | — | Elective 6 | 5 |
 
-**Semesters 7–8:** TODO_CONTENT (not visible in the screenshot of the study plan, so add them from the full plan).
+**Semester 7 (planned, 34 ECTS):** INFT3105 Cybersecurity Fundamentals (5, prereq INFT2102) · Elective 7 (4) · Elective 8 (5) · ACEN3134 IoT and Embedded Systems (5, prereq CEEN2101) · Elective 9 (5) · Elective 10 (5) · PRA334 Industrial Internship (5).
+**Semester 8 (planned, 26 ECTS):** Elective 11 (5) · PRA437 Pre-diploma Internship (8) · Elective 12 (5) · IA1504 Final Attestation (8).
+Source: full KBTU study plan 6B06102 + registrar transcript (2026-12-03; codes/names/ECTS only — grades are **omitted**).
 
 ### Prerequisites (from the study plan, don't add links that aren't listed)
 | Course | Requires |
@@ -114,7 +116,7 @@ Each subject on the site gets a 1-line description (what was learned) in kk/ru/e
 ## Experience
 | Period | Organization | Role | Description | Class |
 |---|---|---|---|---|
-| Sep 2026 – present | HFT (TODO_CONTENT: verify full company name, CV shows "HFT Limi…"), Almaty, hft.kz | Fullstack developer | Built a landing page from scratch, fully implemented. Also works on backend, mobile app, frontend and CI/CD (DevOps) — stated by Nikita 2026-12-02 | P (link to hft.kz: ?) |
+| Sep 2026 – present | HFT Limited (verified on hft.kz footer 2026-12-03; mobile app for hunting, fishing and tourism in Kazakhstan), Almaty, hft.kz | Fullstack developer | Built a landing page from scratch, fully implemented. Also works on backend, mobile app, frontend and CI/CD (DevOps) — stated by Nikita 2026-12-02 | P (link to hft.kz: ?) |
 | Nov 2025 – Jun 2026 | Samgau Academy | Teacher | Informatics & math (UNT prep), programming, competitive programming (Python, JavaScript, C++) | P |
 | Feb 2024 – Nov 2025 | Tesla Education, Almaty | Teacher | Same as above | P |
 
@@ -124,17 +126,17 @@ Teaching results (both schools, approximate, stated by Nikita 2026-12-02): ≈70
 | Name | Description | Link | Class |
 |---|---|---|---|
 | HabitFlow | Fullstack habit tracker + to-do planner. Full CRUD, REST API, JWT auth, frontend integration. Stack (from repo): Angular + Tailwind CSS, RxJS services, Django REST Framework, SimpleJWT, django-cors-headers, SQLite | https://github.com/bzrcerk/HabitTracker-FullStack | P |
-| University Management System | Console app demonstrating OOP principles (team project, Java: console menus, services, domain model, file storage. TODO_CONTENT: your role) | https://github.com/llifwx/OOP-Final | P |
+| University Management System | Console app demonstrating OOP principles (team project, Java: console menus, services, domain model, file storage). Role: team lead, lead developer and code reviewer (Nikita, 2026-12-03) | https://github.com/llifwx/OOP-Final | P |
 | This website | Next.js + TS + Tailwind, 3 languages, FSD | repo link after publish | P |
 | HFT landing | Commercial landing page | ? (only if employer allows) | ? |
 
 ## Skills
-TypeScript, JavaScript, React, Angular, HTML/CSS, Tailwind, Python, Django / DRF, Java, C++, SQL, PostgreSQL, MySQL, Git/GitHub, OOP, SOLID, design patterns, JWT auth, REST APIs.
+TypeScript, JavaScript, React, React Native, Next.js, Angular, HTML/CSS, Tailwind, Python, Django / DRF, Java, C++, SQL, PostgreSQL, MySQL, Git/GitHub, GitLab (CI/CD), Jira, Notion, OOP, SOLID, design patterns, JWT auth, REST APIs.
 
 ## Beyond code
 - Hobbies: billiards, basketball, gym. (P)
 - Achievements: school olympiads and Russian olympiads; offers of fully state-funded places at MIET, TSU (Tomsk State) and TPU (Tomsk Polytechnic), and an 80% tuition discount at HSE University (Moscow). (P)
-- Extracurricular: teaching competitive programming; member of the school parliament (Gymnasium No. 8). TODO_CONTENT: KBTU clubs, volunteering.
+- Extracurricular: teaching competitive programming; member of the school parliament (Gymnasium No. 8). No KBTU clubs or volunteering (Nikita, 2026-12-03).
 
 ## Plans (from CV, expand)
 - Grow in clean architecture, clean code, backend/frontend development, API design.
@@ -145,9 +147,9 @@ TypeScript, JavaScript, React, Angular, HTML/CSS, Tailwind, Python, Django / DRF
 ## Contacts
 | Channel | Value | Class | Note |
 |---|---|---|---|
-| Email | lnikbzr@gmail.com | ? | Use `mailto:`; consider obfuscation |
+| Email | lnikbzr@gmail.com | P (confirmed 2026-12-03) | Use `mailto:`; consider obfuscation |
 | Telegram | https://t.me/gimglnl | P | |
 | GitHub | https://github.com/bzrcerk | P | |
-| Instagram | TODO_CONTENT (handle) | ? | Only if account is presentable |
+| Instagram | https://www.instagram.com/bzrgimglnl/ | P | Confirmed by Nikita 2026-12-03 |
 | WhatsApp | — | **O by default** | `wa.me/<number>` exposes the phone number, which TSIS forbids. Only add with a separate business number, or drop. |
-| LinkedIn | TODO_CONTENT | ? | |
+| LinkedIn | — | O | Nikita has no LinkedIn (2026-12-03) |
