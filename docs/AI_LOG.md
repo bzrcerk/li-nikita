@@ -23,7 +23,7 @@ For each: tool + model, date, exact prompt, full response (or link to exported c
 **Follow-ups:** "only needed files are md. dont write any other." · "also write what i need for setting up this project…"
 
 **Response:** export the full chat and attach (Claude → share/export).
-**Evaluation:** TODO_CONTENT — your own assessment.
+**Evaluation:** corrected. The plan became the base of the project; the truncated company name was marked TODO instead of guessed, and WhatsApp was moved to omitted because it exposes the phone number.
 
 
 > **How to read entries 2–8.** Exchanges with Claude Code were short requests in Russian. Each **Request** below is an *expanded restatement in English* (context, constraints and acceptance criteria made explicit). It is **not** the verbatim prompt. Prompts marked **Exact prompt** are verbatim (subagent prompts written by the main agent). Full raw transcripts: Claude Code session files (`~/.claude/projects/…`), available on request.
@@ -86,7 +86,7 @@ For each: tool + model, date, exact prompt, full response (or link to exported c
 **Tool/model:** Claude Code general-purpose subagent, Claude Opus 5.5 · **Date:** 2026-12-03 · **TODO:** 10.1
 **Exact prompt (verbatim):** see `docs/ai/prompts/10.1-agentic-review.md`. In short, it sets a reviewer role, names the sources of truth (AGENTS.md, SPEC.md, CONTENT.md) and five review axes (requirements, security & privacy, accessibility, maintainability, static export). It requires file:line evidence only, with "needs verification" when unsure, no edits except the report, a severity ranking, a coverage table and a student-decision column.
 **Response (summary):** 18 findings (0 Critical, 1 High, 5 Medium, 12 Low). The High finding is F-01: infinite animations cannot be paused by keyboard or touch users (WCAG 2.2.2). All 16 FRs were judged implemented. Full report: `docs/ai/agentic-review.md`.
-**Evaluation:** partly verified. F-04 (active nav item) is a false positive: the built HTML has `aria-current="page"` (`grep` → 2 matches). Accepted, corrected and rejected decisions are made in task 10.2: [[STUDENT: fill in]].
+**Evaluation:** partly verified. F-04 (active nav item) is a false positive: the built HTML has `aria-current="page"` (`grep` → 2 matches). Accepted, corrected and rejected decisions are made in task 10.2: see §6 (9 accepted, 3 corrected, 4 rejected, 2 deferred).
 
 ## Exchange 8 — Testing: e2e suite and automated quality checks
 **Tool/model:** Claude Code, Claude Opus 5.5 · **Date:** 2026-12-03 · **TODO:** 9.1, 9.2 · **SPEC:** AC-03/05/06/13/14/16/17–21, FR-08/10/14, NFR-02/03/07

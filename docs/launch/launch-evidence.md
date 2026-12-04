@@ -21,27 +21,27 @@
 | Public URL | https://nikita-dev.page.gd/ (`/kk/`, `/ru/`, `/en/`) |
 | Upload method | InfinityFree File Manager → *Upload & Unzip* of `site.zip` (contents of `out/`) into `htdocs/`; FTP (FileZilla, `ftpupload.net`) as the fallback |
 | SSL | InfinityFree system-wide certificate for free subdomains (automatic) |
-| Final commit | [[STUDENT: `git rev-parse HEAD` after the last commit]] |
+| Final commit | `9fa05ca` on main; the release commit follows the upload |
 | Tag | `v1.0.0` (TODO 11.2) |
-| Launch date | [[STUDENT: date the site first loaded over HTTPS; planned 2026-12-04/05]] |
+| Launch date | pending, the upload is blocked by the hosting outage |
 | Build | `npm run build` → 28 static pages, `out/` ≈ 169 files, zip ≈ 1.5 MB |
 
 ## Post-deploy checks
 | # | Check | How | Expected | Result |
 |---|---|---|---|---|
-| D-01 | HTTP → HTTPS | `curl -sI http://nikita-dev.page.gd/` | `301` to `https://…` | [[STUDENT]] |
-| D-02 | Root redirect | Open `/` in a browser set to Russian | Lands on `/ru/` | [[STUDENT]] |
-| D-03 | All pages × 3 languages | Click through the nav in kk/ru/en | No 404, no missing assets | [[STUDENT]] |
-| D-04 | 404 | `https://nikita-dev.page.gd/en/nope/` | Trilingual 404, status 404 | [[STUDENT]] |
-| D-05 | Kazakh glyphs, UTF-8 | `/kk/education/`; `curl -sI` → `charset=UTF-8` | ә ғ қ ң ө ұ ү һ і render | [[STUDENT]] |
-| D-06 | Security headers | `curl -sI https://nikita-dev.page.gd/en/` | HSTS, nosniff, Referrer-Policy, CSP frame-ancestors (if `mod_headers` is on) | [[STUDENT]] |
-| D-07 | Prerequisite map | `/en/education/map/`: select, search, zoom | Works | [[STUDENT]] |
-| D-08 | Mobile layout | Phone, 360–430 px | Menu works, no horizontal scroll | [[STUDENT]] |
-| D-09 | Links | `npx linkinator https://nikita-dev.page.gd/ --recurse` | 0 broken | [[STUDENT]] |
-| D-10 | Lighthouse | DevTools or `npm run check:lighthouse` against the URL | a11y ≥ 95, perf ≥ 90 | [[STUDENT]] |
+| D-01 | HTTP → HTTPS | `curl -sI http://nikita-dev.page.gd/` | `301` to `https://…` | ⏳ after upload |
+| D-02 | Root redirect | Open `/` in a browser set to Russian | Lands on `/ru/` | ⏳ after upload |
+| D-03 | All pages × 3 languages | Click through the nav in kk/ru/en | No 404, no missing assets | ⏳ after upload |
+| D-04 | 404 | `https://nikita-dev.page.gd/en/nope/` | Trilingual 404, status 404 | ⏳ after upload |
+| D-05 | Kazakh glyphs, UTF-8 | `/kk/education/`; `curl -sI` → `charset=UTF-8` | ә ғ қ ң ө ұ ү һ і render | ⏳ after upload |
+| D-06 | Security headers | `curl -sI https://nikita-dev.page.gd/en/` | HSTS, nosniff, Referrer-Policy, CSP frame-ancestors (if `mod_headers` is on) | ⏳ after upload |
+| D-07 | Prerequisite map | `/en/education/map/`: select, search, zoom | Works | ⏳ after upload |
+| D-08 | Mobile layout | Phone, 360–430 px | Menu works, no horizontal scroll | ⏳ after upload |
+| D-09 | Links | `npx linkinator https://nikita-dev.page.gd/ --recurse` | 0 broken | ⏳ after upload |
+| D-10 | Lighthouse | DevTools or `npm run check:lighthouse` against the URL | a11y ≥ 95, perf ≥ 90 | ⏳ after upload |
 
 ## Screenshots
-Saved in `docs/launch/screenshots/`: the hosting setup and outage (7 files, 2026-12-03). To add after launch: desktop + mobile × kk/ru/en of Home, plus the 404 page ([[STUDENT]]).
+Saved in `docs/launch/screenshots/`: the hosting setup and outage (8 files, 2026-12-03). Screenshots of every page in kk/ru/en on desktop and mobile, taken from the release build, are in `docs/screenshots/site/`. Screenshots of the live URL are added after upload.
 
 ## Hosting limitations (InfinityFree free plan)
 - **Static only:** no Node.js, so no server rendering, middleware or API routes. The language redirect is client-side (ADR-01).

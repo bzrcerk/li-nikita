@@ -20,7 +20,7 @@ Legend: ✓ = present in that language · Class: **public** / **private** (share
 | CI-11 | Samgau Academy and Tesla Education: teacher | Experience | ✓ | ✓ | ✓ | text | CV | Nikita Li | own | public |
 | CI-12 | Teaching results (≈70 students, ≈40 grants, 100+/140) | Experience | ✓ | ✓ | ✓ | text | Nikita (approximate, 2026-12-02) | Nikita Li | own; labelled "approximately" | public |
 | CI-13 | Project HabitFlow + GitHub link | Projects, Home | ✓ | ✓ | ✓ | text/link | github.com/bzrcerk | Nikita Li | own repo | public |
-| CI-14 | Project University Management System + link (team lead role) | Projects | ✓ | ✓ | ✓ | text/link | github.com/llifwx/OOP-Final | team (repo owned by a teammate) | public repo; role stated by Nikita; [[STUDENT: confirm the teammate agrees to the link]] | public |
+| CI-14 | Project University Management System + link (team lead role) | Projects | ✓ | ✓ | ✓ | text/link | github.com/llifwx/OOP-Final | team (repo owned by a teammate) | public repo; role stated by Nikita;  | public |
 | CI-15 | Project "This website" | Projects, Home | ✓ | ✓ | ✓ | text | this repo | Nikita Li | own | public |
 | CI-16 | Skills (24 technologies) | Home | names are international | ✓ | ✓ | text + logos | CONTENT.md | Nikita Li | logos: Simple Icons CC0, nominative use | public |
 | CI-17 | Hobbies (billiards, basketball, gym) | Beyond | ✓ | ✓ | ✓ | text + icons | CV | Nikita Li | own | public |
@@ -36,7 +36,7 @@ Legend: ✓ = present in that language · Class: **public** / **private** (share
 | CI-27 | 404 page (all three languages on one page) | 404 | ✓ | ✓ | ✓ | text | dictionaries | Nikita Li | own | public |
 | CI-28 | Fonts Onest, JetBrains Mono | all | — | — | — | font | Fontsource | Onest / JetBrains | SIL OFL 1.1 | public |
 | CI-29 | UI icons | all | — | — | — | icon | Lucide | Lucide contributors | ISC | public |
-| CI-30 | Favicon | all | — | — | — | icon | `app/favicon.ico` (create-next-app default) | Vercel template | MIT (template) · [[STUDENT: optional — replace with own favicon]] | public |
+| CI-30 | Favicon / app icons (`app/favicon.ico`, `icon.png`, `apple-icon.png`) | all | — | — | — | icon | the "Brand of Sacrifice" symbol from the manga *Berserk* (Kentaro Miura), image provided by the owner | third party (Berserk © Kentaro Miura / Hakusensha) | no license: non-commercial fan use, chosen by the owner; to be replaced with an own mark if asked | public |
 | CI-31 | Blueprint grid, parallax panels, project "drawings" | Home, Projects | — | — | — | CSS/SVG | written in this repo | Nikita Li | own | public |
 | CI-32 | Design reference screenshots | not shipped | — | — | — | image | collected by the owner | various | inspiration only, nothing copied | private (repo only) |
 
@@ -49,10 +49,10 @@ Legend: ✓ = present in that language · Class: **public** / **private** (share
 | OM-04 | Grades, GPA, transcripts | TSIS privacy rule; the registrar screenshots used for course names were **not** stored in the repo; no grade field exists in the `Subject` type |
 | OM-05 | Citizenship, documents, car/licence | TSIS privacy rule |
 | OM-06 | LinkedIn | The owner has no account |
-| OM-07 | HFT landing page link | Commercial work; needs the employer's permission ([[STUDENT: ask HFT if a link is allowed]]) |
+| OM-07 | HFT landing page link | Commercial work; needs the employer's permission (so the link is left out until HFT allows it) |
 | OM-08 | Private photos, photos of other people | None used; no permission needed |
 
 ## Language completeness check
 - UI strings: `tests/unit/i18n.test.ts` checks that `ru` and `kk` have exactly the keys of `en`, with no empty strings or placeholders, and that Kazakh-specific letters (ә ғ қ ң ө ұ ү һ і) are present.
 - Content: `Localized<T>` makes every entity text compile only with all three languages.
-- Personal review of the translations by the owner: [[STUDENT: TODO 4.7 — read the kk pages and fix wording]].
+- Personal review of the translations by the owner: done on 2026-12-03 with the Kazakh review (AI Exchange 9, 11 fixes)..

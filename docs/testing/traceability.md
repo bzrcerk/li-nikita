@@ -34,6 +34,6 @@ Every AC from `docs/SPEC.md` appears here. Test IDs refer to `test-plan.md`. Res
 | FR-14 Icons with labels | TC-01, TC-12; review: `Icon` is `aria-hidden`, icon-only buttons have `aria-label` |
 | FR-16 Blueprint themes | TC-16 |
 | NFR-07 Maintainability | TC-27 (lint enforces FSD), TC-07 (typed dictionaries) |
-| NFR-09 Compatibility | TC-31 ⏳ |
+| NFR-09 Compatibility | TC-31 ✅ |
 
 **Coverage:** 21/21 ACs mapped, all ✅ locally; AC-12 (Lighthouse for en) and AC-14 still to be repeated on the deployed site.
