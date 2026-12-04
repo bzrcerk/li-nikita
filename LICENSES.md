@@ -36,6 +36,7 @@ Trademarks: the technology and brand logos (GitHub, Instagram, React, Django…)
 | Item | Source | License / permission | Note |
 |---|---|---|---|
 | Design reference images | `docs/design/reference/01–12.webp` (screenshots collected by the owner) | Inspiration only; **no asset, code or layout copied** | See `docs/design/REFERENCE.md`. Not shipped to the site |
+| Favicon and app icons | The "Brand of Sacrifice" symbol from *Berserk* (© Kentaro Miura / Hakusensha), image supplied by the owner | **No license**: non-commercial fan use on a personal site; listed as a copyright risk in `docs/privacy/risk-assessment.md` (R-02) | `app/favicon.ico` (16/32/48), `app/icon.png` (192), `app/apple-icon.png` (180) |
 | Portrait | Own photo of Nikita Li | Own, published with consent (`docs/CONTENT.md`) | `public/images/home/hero.webp` |
 | Course data (codes, names, ECTS, prerequisites) | KBTU study plan 6B06102 and the registrar office | Public academic information about the owner | Grades deliberately omitted |
 | Copied code snippets | — | — | None. All code was generated in this repository with Claude Code and reviewed |

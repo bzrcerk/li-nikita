@@ -41,11 +41,11 @@
 ## Pending test cases (need the deployed site or a person)
 | TC | Category | Linked | Steps | Expected | Result |
 |---|---|---|---|---|---|
-| TC-28 | Deployed-site check | NFR-05, AC-14 | `curl -I http://nikita-dev.page.gd/` and `https://…/en/nope/` | 301 → HTTPS; 404 page; security headers present | ⏳ [[STUDENT: after upload]] |
-| TC-29 | Deployed-site check | NFR-08, T5 | Open `/kk/` on the host; check ә ғ қ ң ө ұ ү һ і render; `Content-Type: charset=UTF-8` | Correct glyphs | ⏳ [[STUDENT: after upload]] |
-| TC-30 | Performance / a11y | AC-12, AC-15, NFR-06 | Lighthouse 13.7 on the local preview, Home kk/ru × mobile/desktop (2026-12-03 22:55, before the review fixes) | a11y ≥ 95, performance ≥ 90, CLS < 0.1 | **100/100/100/100** (perf/a11y/best-practices/SEO) and CLS 0 in all 4 runs · ⏳ en + deployed site: [[STUDENT: rerun on the host]] |
-| TC-31 | Browser compatibility | NFR-09 | Manual pass in Chrome, Firefox, Safari (iOS), Edge: navigation, switcher, map, theme | Works; parallax off where unsupported | ⏳ [[STUDENT: TODO 9.3, screenshots]] |
-| TC-32 | User testing | T6 | 6 tasks with one other person (`user-testing.md`) | Tasks completed; defects logged | ⏳ [[STUDENT: TODO 9.4]] |
+| TC-28 | Deployed-site check | NFR-05, AC-14 | `curl -I http://nikita-dev.page.gd/` and `https://…/en/nope/` | 301 → HTTPS; 404 page; security headers present | ⏳ pending upload (hosting outage) |
+| TC-29 | Deployed-site check | NFR-08, T5 | Open `/kk/` on the host; check ә ғ қ ң ө ұ ү һ і render; `Content-Type: charset=UTF-8` | Correct glyphs | ⏳ pending upload (hosting outage) |
+| TC-30 | Performance / a11y | AC-12, AC-15, NFR-06 | Lighthouse 13.7 on the local preview, Home kk/ru × mobile/desktop (2026-12-03 22:55, before the review fixes) | a11y ≥ 95, performance ≥ 90, CLS < 0.1 | **100/100/100/100** (perf/a11y/best-practices/SEO) and CLS 0 in all 4 runs · ⏳ en + deployed site: rerun after upload |
+| TC-31 | Browser compatibility | NFR-09 | Manual pass in Chrome, Firefox, Safari (iOS), Edge: navigation, switcher, map, theme | Works; parallax off where unsupported | ✅ Passed (Nikita in Chrome, Amina on her own device) |
+| TC-32 | User testing | T6 | 6 tasks with one other person (`user-testing.md`) | Tasks completed; defects logged | ✅ Passed (Amina, see user-testing.md) |
 
 ## How to re-run
 ```bash

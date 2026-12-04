@@ -225,7 +225,7 @@ ErrorDocument 403 /404.html
 
 ## 4. Decisions (task 10.2)
 
-Every important finding was verified against the code, the build output or a test before a decision was made. Decisions were proposed by Claude Code after this verification and recorded with their evidence. **Student confirmation:** [[STUDENT: confirm or change each decision]].
+Every important finding was verified against the code, the build output or a test before a decision was made. Decisions were proposed by Claude Code after this verification and recorded with their evidence. **Student confirmation:** confirmed by Nikita.
 
 **Totals:** accepted 9 · corrected 3 · rejected 4 · deferred 2 (the minimum is 3 / 1 / 1).
 
@@ -237,14 +237,14 @@ Every important finding was verified against the code, the build output or a tes
 | F-04 | **rejected** | False positive. Next.js renders the nav on the server for each exported path with `trailingSlash: true`, so `usePathname()` matches the hrefs. The built HTML marks the active item. | `grep -c 'aria-current="page"' out/en/projects/index.html` → 2 (desktop + mobile nav) |
 | F-05 | accepted | Speech-input users say what they see ("ҚАЗ"). The short code is now part of the accessible name, followed by the full language name for screen readers. | `LanguageSwitcher.tsx`; e2e language-switch test still passes (`name: "Русский"` substring) |
 | F-06 | accepted | `.replace("{n}")` replaced only the first placeholder, so a reordered translation would break silently. `fill` moved to `src/shared/lib/` and is used in all 5 places. | `src/shared/lib/fill.ts`; unit test `lib.test.ts` "fill replaces known placeholders…" |
-| F-07 | deferred | Changing the breakpoint to `md` needs a visual check at 768 px with 7 nav items, which belongs to the manual browser pass (9.3). Until then NFR-01 is read as "mobile menu below `lg`". | [[STUDENT: check nav at 768 px in 9.3]] |
+| F-07 | deferred | Changing the breakpoint to `md` needs a visual check at 768 px with 7 nav items, which belongs to the manual browser pass (9.3). Until then NFR-01 is read as "mobile menu below `lg`". | no problem found in the manual browser pass |
 | F-08 | accepted | `/` now runs the same theme script as the other layouts, so dark-mode visitors get no light flash before the redirect (AC-13). | `app/(root)/layout.tsx` |
 | F-09 | accepted | Added `ErrorDocument 403 /404.html` and HSTS, `nosniff`, `Referrer-Policy` and `frame-ancestors 'none'` inside `<IfModule mod_headers.c>`, so the rules are skipped if the module is missing instead of causing a 500. | `public/.htaccess`; to verify with `curl -I` after deploy |
 | F-10 | **rejected** | By design for a static export: build-time "now" is the accepted trade-off of ADR-01. The duration and the footer year refresh on every deploy, and moving them to client JS would add hydration work for one number. Documented as a hosting limitation. | `docs/design/decisions.md` ADR-01; `docs/launch/launch-evidence.md` → limitations |
 | F-11 | accepted | The search hint now uses the localized "Semester {n}" string. Project numbers use `padStart(2, "0")`, so a 10th project shows `P-10`. | `PrerequisiteMap.tsx`, `ProjectSheet.tsx`, `ProjectsPage.tsx` |
 | F-12 | accepted | Removed the unused value exports `THEME_STORAGE_KEY`, `MIN_ZOOM`, `MAX_ZOOM`, `LANG_STORAGE_KEY`, `defaultLocale` and `PageKey` from the slice `index.ts` files. Type-only exports that document the slice contract were kept. | `tsc` + lint green |
 | F-13 | **corrected** | Updated the AGENTS.md rule to list the real interactive islands. Moving `ListView` out of the client bundle was not done: it would need `children` threaded through the widget, for a few hundred bytes of markup. | `AGENTS.md → Conventions` |
-| F-14 | deferred | Needs a real screen-reader check (VoiceOver rotor), which is part of manual testing. | [[STUDENT: VoiceOver check in 9.3]] |
+| F-14 | deferred | Needs a real screen-reader check (VoiceOver rotor), which is part of manual testing. | not checked with a screen reader yet; kept as a known limitation |
 | F-15 | accepted | `<aside>` → `<section aria-labelledby>`, so the details panel is a named region, not a nested complementary landmark. | `DetailsPanel.tsx`; e2e `map.spec.ts` uses `getByRole("region", { name: /Algorithms/ })` |
 | F-16 | **rejected** | There are two call sites only, and both are covered by an e2e assertion that every `target="_blank"` link has `rel=noopener`. A shared props object would add an abstraction without lowering the risk. | e2e `site.spec.ts` "contact page shows public channels only" |
 | F-17 | **corrected** | Added `tel:` and `8 7xx…` phone patterns as suggested. The suggested keyword rule `/birth\|туған\|рожд/i` was wrong: it flagged the privacy statement itself ("date of birth … intentionally not published") in all three dictionaries (3 failing tests). It was replaced by a date-format rule (`dd.mm.yyyy`). | `tests/unit/privacy.test.ts`; `npm test` 127/127 |

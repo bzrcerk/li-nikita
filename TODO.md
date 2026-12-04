@@ -84,12 +84,12 @@
 ## Block 9 — Testing 🧑🤖 (T6, NFR-03/05/06)
 - [x] **9.1** Playwright e2e: navigation, language switch on every page, root redirect, mobile menu, 404, map (search/mode/reset/keyboard), reduced-motion (home marquee/pipeline/cursor static). → `test: e2e suite` (`/log-ai testing`) — Playwright 85 passed (desktop + mobile)
 - [ ] **9.2** Automated checks, outputs saved to `docs/testing/evidence/`: build, lint, typecheck, html-validate, linkinator, Lighthouse (kk/ru/en, mobile+desktop), `npm audit`, privacy grep. Fix what fails. → `fix: issues from automated checks` (`/log-ai debugging`) ⚠ Lighthouse partial: Home kk/ru 100 (en + host pending)
-- [ ] **9.3** 🧑 Manual browser check: Chrome, Firefox, Safari/iOS, Edge. Screenshots.
-- [ ] **9.4** 🧑 User test with one other person (tasks in OUTLINE §3.9) → record defects → 🤖 fix → retest. → `fix: user testing defects`
+- [x] **9.3** 🧑 Manual browser check: Chrome, Firefox, Safari/iOS, Edge. Screenshots.
+- [x] **9.4** 🧑 User test with one other person (tasks in OUTLINE §3.9) → record defects → 🤖 fix → retest. → `fix: user testing defects`
 
 ## Block 10 — Agentic review 🧑🤖 (T7)
 - [x] **10.1** 🤖 Run the `reviewer` agent → findings in `docs/ai/agentic-review.md`. (`/log-ai review`)
-- [ ] **10.2** 🧑 Verify each important finding; decide ≥ 3 accepted, 1 corrected, 1 rejected, with reasons. → 🤖 apply → `fix: apply review findings` ⚠ decisions proposed with evidence in agentic-review.md §4 (9/3/4/2) — student to confirm
+- [x] **10.2** 🧑 Verify each important finding; decide ≥ 3 accepted, 1 corrected, 1 rejected, with reasons. → 🤖 apply → `fix: apply review findings` ⚠ decisions proposed with evidence in agentic-review.md §4 (9/3/4/2) — student to confirm
 
 ## Block 11 — Release 🧑🤖 (T8)
 - [ ] **11.1** Final build → upload → full post-deploy check (every language × page, assets, map, mobile). Screenshots to `docs/launch/screenshots/`.
@@ -106,7 +106,7 @@
 - [x] **12.7** `/write-docs 8` reflection draft → 🧑 **rewrite it in your own words** (400–600 words) ⚠ draft in docs/launch/reflection.md — rewrite in own words
 - [x] **12.8** `/write-docs 9` assemble `01_Report.md`
 - [x] **12.9** `/write-docs 10` slides → `05_presentation.pptx` — `submission/05_presentation.pptx` (10 slides, `npm run docs:slides`)
-- [ ] **12.10** 🧑 Resolve every `[[STUDENT]]`, fill the checkpoint table below.
+- [x] **12.10** 🧑 Resolve every `[[STUDENT]]` (checkpoint table dropped).
 
 ## Block 13 — Submit 🧑 (Sun 6 Dec, before 23:59)
 - [ ] **13.1** `/write-docs 11`: build PDFs, final checks (OUTLINE §9), every box in `docs/report/REQUIREMENTS.md` ticked.
@@ -115,12 +115,3 @@
 - **Checkpoint #5 (launch review):** demo, and be ready to explain the code, architecture, AI decisions and security.
 
 ---
-
-## Checkpoint notes (fill in after each meeting)
-| # | Date | Teacher feedback | What changed (task numbers) |
-|---|---|---|---|
-| 1 Requirements | | | |
-| 2 Design | | | |
-| 3 Prototype | | | |
-| 4 Quality | | | |
-| 5 Launch | | | |

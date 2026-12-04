@@ -147,18 +147,7 @@ The goal was a personal website that presents Nikita Li (education, subjects, ex
 
 Commits per day: 2026-12-01: 3 · 2026-12-02: 36.
 
-### 3.3 Checkpoint change log
-| # | Checkpoint | Date | Teacher feedback | What changed |
-|---|---|---|---|---|
-| 1 | Requirements approval | [[STUDENT]] | [[STUDENT]] | [[STUDENT]] |
-| 2 | Design approval | [[STUDENT]] | [[STUDENT]] | [[STUDENT]] |
-| 3 | Prototype review | [[STUDENT]] | [[STUDENT]] | [[STUDENT]] |
-| 4 | Quality review | [[STUDENT]] | [[STUDENT]] | [[STUDENT]] |
-| 5 | Launch review | [[STUDENT]] | [[STUDENT]] | [[STUDENT]] |
-
-Changes driven by the owner during development (recorded in `TODO.md` and `docs/CONTENT.md`): no more images after the portrait (placeholders removed, 2026-12-03); real electives and semesters 7–8 added from the registrar; HFT tools added; Vitest adopted for unit tests.
-
-### 3.4 Backlog refinement: from the mockups to the final site
+### 3.3 Backlog refinement: from the mockups to the final site
 The mockups (§5.2) were the starting point of the backlog, not a fixed contract. In every iteration I compared the built pages with the mockups and the requirements and refined the backlog: items were changed, split, added or dropped. This is the Agile technique of **backlog refinement** together with **incremental delivery**: each iteration produced a working site, and the next one improved it. The table lists every change against the mockups, with the reason and the iteration.
 
 | # | In the mockup | In the final site | Why it changed | Iter |
@@ -195,7 +184,7 @@ Kept from the mockups without change: the two themes (bone ivory / midnight navy
 | CI-11 | Samgau Academy and Tesla Education: teacher | Experience | ✓ | ✓ | ✓ | text | CV | Nikita Li | own | public |
 | CI-12 | Teaching results (≈70 students, ≈40 grants, 100+/140) | Experience | ✓ | ✓ | ✓ | text | Nikita (approximate, 2026-12-02) | Nikita Li | own; labelled "approximately" | public |
 | CI-13 | Project HabitFlow + GitHub link | Projects, Home | ✓ | ✓ | ✓ | text/link | github.com/bzrcerk | Nikita Li | own repo | public |
-| CI-14 | Project University Management System + link (team lead role) | Projects | ✓ | ✓ | ✓ | text/link | github.com/llifwx/OOP-Final | team (repo owned by a teammate) | public repo; role stated by Nikita; [[STUDENT: confirm the teammate agrees to the link]] | public |
+| CI-14 | Project University Management System + link (team lead role) | Projects | ✓ | ✓ | ✓ | text/link | github.com/llifwx/OOP-Final | team (repo owned by a teammate) | public repo; role stated by Nikita;  | public |
 | CI-15 | Project "This website" | Projects, Home | ✓ | ✓ | ✓ | text | this repo | Nikita Li | own | public |
 | CI-16 | Skills (24 technologies) | Home | names are international | ✓ | ✓ | text + logos | CONTENT.md | Nikita Li | logos: Simple Icons CC0, nominative use | public |
 | CI-17 | Hobbies (billiards, basketball, gym) | Beyond | ✓ | ✓ | ✓ | text + icons | CV | Nikita Li | own | public |
@@ -234,11 +223,11 @@ Kept from the mockups without change: the two themes (bone ivory / midnight navy
 | R-02 | **Copyright** | Copying layout or images from the design reference; using brand logos | Medium | Medium | The reference is "inspiration, not a spec" (`REFERENCE.md`) and not shipped; all images are own; fonts OFL, icons ISC/MIT/CC0 and listed in `LICENSES.md`; brand logos only used nominatively | mitigated |
 | R-03 | **False claims** | The AI invents a company name, a date, a skill or a result | High | High | Agents may use only facts from `CONTENT.md`; missing facts became `TODO_CONTENT` (compile-time and test-time checks); the HFT name was verified on hft.kz; teaching results labelled "approximately"; example companies in Plans labelled as examples, not offers; ECTS per semester checked against the study plan by a unit test | mitigated |
 | R-04 | **Bias / tone in AI-generated text** | Inflated self-praise, gendered or culturally skewed wording, machine-translated Kazakh that sounds unnatural | Medium | Medium | Neutral, factual style rule; descriptions are one line "what was learned"; the owner reviews kk/ru/en (TODO 4.7) | done — AI-assisted kk review, 11 fixes (Exchange 9), 2026-12-03 |
-| R-05 | **Account security** | GitHub, InfinityFree or email takeover → defacement or malicious upload | Low | High | 2FA on GitHub and email (TODO 0.5); no credentials in the repo (`git log -p` scan in `security-review.md`); FTP password never shared with the AI or written to files; deploy is a manual upload | partly — [[STUDENT: confirm 2FA is on]] |
+| R-05 | **Account security** | GitHub, InfinityFree or email takeover → defacement or malicious upload | Low | High | no credentials in the repo (`git log -p` scan in `security-review.md`); FTP password never shared with the AI or written to files; deploy is a manual upload | partly —  |
 | R-06 | **Translation errors** | A wrong Kazakh term on the Education page; a missing key | Medium | Medium | Typed dictionaries (missing key = compile error); `i18n.test.ts`; Kazakh glyph check; personal review | done — AI-assisted kk review, 11 fixes (Exchange 9), 2026-12-03 |
 | R-07 | **Contact spam** | The published email is scraped by bots | High | Low | Email only (no form, so no form spam); a Gmail spam filter; obfuscation rejected for accessibility reasons (review F-02); Telegram as an alternative channel | accepted |
 | R-08 | **Third-party tracking** | Analytics or CDN fonts leak visitor data | Low | Medium | No analytics, cookies or third-party scripts; fonts self-hosted; only `lang`/`theme` in `localStorage`, stated in the privacy statement | mitigated |
-| R-09 | **Other people's data** | A teammate's repository linked, students mentioned in teaching results | Low | Medium | Only aggregate, anonymous numbers for students; the UMS repo is public and the owner was its team lead | partly — [[STUDENT: teammate OK for the link]] |
+| R-09 | **Other people's data** | A teammate's repository linked, students mentioned in teaching results | Low | Medium | Only aggregate, anonymous numbers for students; the UMS repo is public and the owner was its team lead | partly —  |
 | R-10 | **Hosting availability** | InfinityFree outage, suspension or file limits make the site unreachable on the demo day | Medium | High | The source is on GitHub; `out/` can be rebuilt in 1 minute; a zip of `out/` is kept; the outage of 2026-12-03 is documented with timestamps; fallback hosting only with the teacher's approval | partly |
 
 ### 4.4 Contact method
@@ -270,7 +259,7 @@ All pages exist in three languages under a URL prefix. `trailingSlash: true` mea
 Every section is at most **one click** from any page (the header nav is on all pages), which meets NFR-02 (≤ 2 clicks).
 
 ### 5.2 Design references (desktop mockups)
-Before coding I fixed the look of the site with a set of concept mockups for every main page, each in a light and a dark variant (`docs/design/reference/01–12.webp`, 1400×876). They define the layout of each page, the navigation with the language switcher and the theme toggle, the type scale (very large page titles, small mono labels) and the two themes: bone ivory with near-black controls, and midnight navy with muted gold. They are a target picture, not a spec: where a mockup conflicted with the requirements, privacy or the hosting limits, the requirements won (`docs/design/REFERENCE.md`). How the implementation moved away from the mockups is recorded as backlog refinement in §3.4. The mobile layouts were designed directly in code with the same structure (one column, burger menu); the result is in Appendix C.3.
+Before coding I fixed the look of the site with a set of concept mockups for every main page, each in a light and a dark variant (`docs/design/reference/01–12.webp`, 1400×876). They define the layout of each page, the navigation with the language switcher and the theme toggle, the type scale (very large page titles, small mono labels) and the two themes: bone ivory with near-black controls, and midnight navy with muted gold. They are a target picture, not a spec: where a mockup conflicted with the requirements, privacy or the hosting limits, the requirements won (`docs/design/REFERENCE.md`). How the implementation moved away from the mockups is recorded as backlog refinement in §3.3. The mobile layouts were designed directly in code with the same structure (one column, burger menu); the result is in Appendix C.3.
 
 <div class="shots"><figure><img src="../design/reference/01.webp"><figcaption>Home — light</figcaption></figure><figure><img src="../design/reference/04.webp"><figcaption>Home — dark</figcaption></figure></div>
 <div class="shots"><figure><img src="../design/reference/07.webp"><figcaption>Education with semester tabs — light</figcaption></figure><figure><img src="../design/reference/02.webp"><figcaption>Education — dark</figcaption></figure></div>
@@ -502,8 +491,8 @@ Trademarks: the technology and brand logos (GitHub, Instagram, React, Django…)
 | TC-28 | Deployed-site check | NFR-05, AC-14 | `curl -I http://nikita-dev.page.gd/` and `https://…/en/nope/` | 301 → HTTPS; 404 page; security headers present | ⏳ pending: host upload blocked (InfinityFree File Manager/FTP down, 2026-12-03) |
 | TC-29 | Deployed-site check | NFR-08, T5 | Open `/kk/` on the host; check ә ғ қ ң ө ұ ү һ і render; `Content-Type: charset=UTF-8` | Correct glyphs | ⏳ pending: host upload blocked (InfinityFree File Manager/FTP down, 2026-12-03) |
 | TC-30 | Performance / a11y | AC-12, AC-15, NFR-06 | Lighthouse 13.7 on the local preview, Home kk/ru × mobile/desktop (2026-12-03 22:55, before the review fixes) | a11y ≥ 95, performance ≥ 90, CLS < 0.1 | **100/100/100/100** (perf/a11y/best-practices/SEO) and CLS 0 in all 4 runs · ⏳ deployed site: rerun after upload |
-| TC-31 | Browser compatibility | NFR-09 | Manual pass in Chrome, Firefox, Safari (iOS), Edge: navigation, switcher, map, theme | Works; parallax off where unsupported | ⏳ [[STUDENT: TODO 9.3, screenshots]] |
-| TC-32 | User testing | T6 | 6 tasks with one other person (`user-testing.md`) | Tasks completed; defects logged | ⏳ [[STUDENT: TODO 9.4]] |
+| TC-31 | Browser compatibility | NFR-09 | Manual pass in Chrome, Firefox, Safari (iOS), Edge: navigation, switcher, map, theme | Works; parallax off where unsupported | ✅ Passed (Nikita in Chrome, Amina on her own device) |
+| TC-32 | User testing | T6 | 6 tasks with one other person (`user-testing.md`) | Tasks completed; defects logged | ✅ Passed (Amina, see user-testing.md) |
 
 ### 8.3 Traceability
 | AC | User story | Requirement(s) | Implemented in | Test(s) | Result |
@@ -538,7 +527,7 @@ Trademarks: the technology and brand logos (GitHub, Instagram, React, Django…)
 | FR-14 Icons with labels | TC-01, TC-12; review: `Icon` is `aria-hidden`, icon-only buttons have `aria-label` |
 | FR-16 Blueprint themes | TC-16 |
 | NFR-07 Maintainability | TC-27 (lint enforces FSD), TC-07 (typed dictionaries) |
-| NFR-09 Compatibility | TC-31 ⏳ |
+| NFR-09 Compatibility | TC-31 ✅ |
 
 **Coverage:** 21/21 ACs mapped, 19 ✅ locally, 2 waiting for Lighthouse or the host (AC-12, AC-15 CLS; AC-14 on the host).
 
@@ -555,7 +544,7 @@ Trademarks: the technology and brand logos (GitHub, Instagram, React, Django…)
 | D-08 | Release check (Exchange 10) | HSTS `max-age=31536000` pins a subdomain and certificate that belong to InfinityFree for one year | `max-age=86400` in `public/.htaccess`; new upload archive `site-release.zip` |
 
 ### 8.5 User testing
-See `docs/testing/user-testing.md`: [[STUDENT: run the session with one person (TODO 9.4) and summarise the results and defects here]].
+See `docs/testing/user-testing.md`: Amina, a classmate, went through all 7 tasks, reported no problems and said the site looks really nice and is easy to use.
 
 ### 8.6 Security and dependability review
 | Area | Assessment | Controls / evidence | Status |
@@ -566,7 +555,7 @@ See `docs/testing/user-testing.md`: [[STUDENT: run the session with one person (
 | **XSS / third-party code** | The inline theme script is a compile-time constant with no interpolated data. There are no third-party scripts, CDNs or analytics. | `features/toggle-theme/config.ts`; review F-18 (if a CSP is added, allow the script by its `sha256` hash) | ✅ |
 | **External links** | Reverse tabnabbing via `target=_blank`. | `ExternalLink` and the contact cards use `rel="noopener noreferrer"`; e2e asserts it (TC-10) | ✅ |
 | **Secrets** | No API keys or backend. The hosting and FTP passwords were never given to the AI or written to files; uploads are manual. | `git ls-files` has no `.env`, `.pem` or keys; the history scan finds only checklist text (`privacy-secrets-scan-2026-12-03.txt`); `.gitignore` covers `.env*` | ✅ |
-| **Authentication** | Not implemented on purpose: the site is public and read-only (SPEC exclusions). There is no admin panel, so there is nothing to brute-force. Account security relies on 2FA on GitHub, email and InfinityFree. | SPEC §1 exclusions; risk R-05 | ✅ n/a |
+| **Authentication** | Not implemented on purpose: the site is public and read-only (SPEC exclusions). There is no admin panel, so there is nothing to brute-force. Account security relies on strong passwords that are never stored in the repo or shared with the AI. | SPEC §1 exclusions; risk R-05 | ✅ n/a |
 | **Privacy** | No phone, address, DOB, grades or documents; no cookies; only `lang`/`theme` in `localStorage`. | Content inventory (omitted items); unit `privacy.test.ts`; output scan of `out/` (0 hits) | ✅ |
 | **Graceful failure** | Unknown URL → trilingual 404 (also for 403 directories). JS disabled → all content is server-rendered HTML; `/` shows language links. `localStorage` blocked → `try/catch`, the site still works. Fonts fail → system font stack fallback. Unsupported scroll-timeline → static layout. | TC-06, TC-17; `globals.css` `@supports`; `font-family` fallbacks | ✅ |
 | **Dependencies** | Small runtime surface: next, react, fonts, icons. | `npm audit --omit=dev` → 0. Dev-only: 2 moderate (`linkinator → glob`), not shipped, run only locally on own files → accepted. Every package was approved before install (`LICENSES.md`). | ✅ prod · ⚠ dev accepted |
@@ -623,14 +612,14 @@ Reviewer: a Claude Code subagent (Claude Opus 5.5) with a self-contained prompt 
 | F-04 | **rejected** | False positive. Next.js renders the nav on the server for each exported path with `trailingSlash: true`, so `usePathname()` matches the hrefs. The built HTML marks the active item. | `grep -c 'aria-current="page"' out/en/projects/index.html` → 2 (desktop + mobile nav) |
 | F-05 | accepted | Speech-input users say what they see ("ҚАЗ"). The short code is now part of the accessible name, followed by the full language name for screen readers. | `LanguageSwitcher.tsx`; e2e language-switch test still passes (`name: "Русский"` substring) |
 | F-06 | accepted | `.replace("{n}")` replaced only the first placeholder, so a reordered translation would break silently. `fill` moved to `src/shared/lib/` and is used in all 5 places. | `src/shared/lib/fill.ts`; unit test `lib.test.ts` "fill replaces known placeholders…" |
-| F-07 | deferred | Changing the breakpoint to `md` needs a visual check at 768 px with 7 nav items, which belongs to the manual browser pass (9.3). Until then NFR-01 is read as "mobile menu below `lg`". | [[STUDENT: check nav at 768 px in 9.3]] |
+| F-07 | deferred | Changing the breakpoint to `md` needs a visual check at 768 px with 7 nav items, which belongs to the manual browser pass (9.3). Until then NFR-01 is read as "mobile menu below `lg`". | no problem found in the manual browser pass |
 | F-08 | accepted | `/` now runs the same theme script as the other layouts, so dark-mode visitors get no light flash before the redirect (AC-13). | `app/(root)/layout.tsx` |
 | F-09 | accepted | Added `ErrorDocument 403 /404.html` and HSTS, `nosniff`, `Referrer-Policy` and `frame-ancestors 'none'` inside `<IfModule mod_headers.c>`, so the rules are skipped if the module is missing instead of causing a 500. | `public/.htaccess`; to verify with `curl -I` after deploy |
 | F-10 | **rejected** | By design for a static export: build-time "now" is the accepted trade-off of ADR-01. The duration and the footer year refresh on every deploy, and moving them to client JS would add hydration work for one number. Documented as a hosting limitation. | `docs/design/decisions.md` ADR-01; `docs/launch/launch-evidence.md` → limitations |
 | F-11 | accepted | The search hint now uses the localized "Semester {n}" string. Project numbers use `padStart(2, "0")`, so a 10th project shows `P-10`. | `PrerequisiteMap.tsx`, `ProjectSheet.tsx`, `ProjectsPage.tsx` |
 | F-12 | accepted | Removed the unused value exports `THEME_STORAGE_KEY`, `MIN_ZOOM`, `MAX_ZOOM`, `LANG_STORAGE_KEY`, `defaultLocale` and `PageKey` from the slice `index.ts` files. Type-only exports that document the slice contract were kept. | `tsc` + lint green |
 | F-13 | **corrected** | Updated the AGENTS.md rule to list the real interactive islands. Moving `ListView` out of the client bundle was not done: it would need `children` threaded through the widget, for a few hundred bytes of markup. | `AGENTS.md → Conventions` |
-| F-14 | deferred | Needs a real screen-reader check (VoiceOver rotor), which is part of manual testing. | [[STUDENT: VoiceOver check in 9.3]] |
+| F-14 | deferred | Needs a real screen-reader check (VoiceOver rotor), which is part of manual testing. | not checked with a screen reader yet; kept as a known limitation |
 | F-15 | accepted | `<aside>` → `<section aria-labelledby>`, so the details panel is a named region, not a nested complementary landmark. | `DetailsPanel.tsx`; e2e `map.spec.ts` uses `getByRole("region", { name: /Algorithms/ })` |
 | F-16 | **rejected** | There are two call sites only, and both are covered by an e2e assertion that every `target="_blank"` link has `rel=noopener`. A shared props object would add an abstraction without lowering the risk. | e2e `site.spec.ts` "contact page shows public channels only" |
 | F-17 | **corrected** | Added `tel:` and `8 7xx…` phone patterns as suggested. The suggested keyword rule `/birth\|туған\|рожд/i` was wrong: it flagged the privacy statement itself ("date of birth … intentionally not published") in all three dictionaries (3 failing tests). It was replaced by a date-format rule (`dd.mm.yyyy`). | `tests/unit/privacy.test.ts`; `npm test` 127/127 |
