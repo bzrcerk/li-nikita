@@ -17,7 +17,7 @@ Release check: `grep -rn "ImagePlaceholder" src/pages src/widgets` must be empty
 ## Manifest
 | ID | Page / section | Purpose | Ratio · min px | Path | Alt (en) | Alt (ru) | Alt (kk) | Owner / permission | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| IMG-01 | Home / hero | Portrait | 800×1070 | public/images/home/hero.webp | Portrait of Nikita Li in a dark suit and red tie | Портрет Никиты Ли в тёмном костюме и красном галстуке | Никита Лидің қара костюм мен қызыл галстуктағы портреті | Nikita, own | done |
+| IMG-01 | Home / hero | Portrait (full hero height, 3:4 desktop, 4:5 mobile) | 1085×1450 | public/images/home/hero.webp | Portrait of Nikita Li in a dark suit and red tie | Портрет Никиты Ли в тёмном костюме и красном галстуке | Никита Лидің қара костюм мен қызыл галстуктағы портреті | Nikita, own | done |
 | IMG-02 | Home / hero | ~~Parallax layers~~: not needed, the layers are CSS/SVG (MOTION.md) | — | — | — | — | — | — | n/a |
 | IMG-03 | Projects / HabitFlow | Screenshot | 16/10 · 1600×1000 | public/images/projects/habitflow.webp | | | | own | dropped (Nikita, 2026-12-03: no more images) |
 | IMG-04 | Projects / this site | Screenshot | 16/10 · 1600×1000 | public/images/projects/site.webp | | | | own | dropped (Nikita, 2026-12-03: no more images) |

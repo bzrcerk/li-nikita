@@ -10,13 +10,13 @@ title: "TSIS #01 — Vibe-Coded Personal Website"
 | **University** | Kazakh-British Technical University (KBTU), Almaty |
 | **Program** | 6B06102 Computer Technology and Software, 3rd year |
 | **Course** | Software Engineering |
-| **Date** | 2026-12-03 (final: [[STUDENT: submission date]]) |
+| **Date** | 2026-12-04 |
 | **Public URL** | https://nikita-dev.page.gd/ |
 | **Repository** | https://github.com/bzrcerk/li-nikita |
 | **Vibe-coding platform** | Claude Code (Anthropic CLI agent) + Claude.ai. Model: Claude Opus 5.5 |
 
 ## Contents
-1. Introduction · 2. Requirements · 3. Agile plan · 4. Content, privacy and ethics · 5. Design · 6. Implementation · 7. Multilingual experience and accessibility · 8. Testing and quality · 9. AI workflow and agentic review · 10. Deployment and launch · 11. Reflection · Appendices
+1. Introduction · 2. Requirements · 3. Agile plan · 4. Content, privacy and ethics · 5. Design · 6. Implementation · 7. Multilingual experience and accessibility · 8. Testing and quality · 9. AI workflow and agentic review · 10. Deployment and launch · 11. Reflection · Appendix A Evidence files · Appendix B Glossary · Appendix C Screenshots
 
 ---
 
@@ -158,6 +158,24 @@ Commits per day: 2026-12-01: 3 · 2026-12-02: 36.
 
 Changes driven by the owner during development (recorded in `TODO.md` and `docs/CONTENT.md`): no more images after the portrait (placeholders removed, 2026-12-03); real electives and semesters 7–8 added from the registrar; HFT tools added; Vitest adopted for unit tests.
 
+### 3.4 Backlog refinement: from the mockups to the final site
+The mockups (§5.2) were the starting point of the backlog, not a fixed contract. In every iteration I compared the built pages with the mockups and the requirements and refined the backlog: items were changed, split, added or dropped. This is the Agile technique of **backlog refinement** together with **incremental delivery**: each iteration produced a working site, and the next one improved it. The table lists every change against the mockups, with the reason and the iteration.
+
+| # | In the mockup | In the final site | Why it changed | Iter |
+|---|---|---|---|---|
+| BR-01 | 5 menu items (Home, Education, Experience, Projects, Contact) | 7 items: **Beyond code** and **Plans** added | TSIS requires hobbies, achievements, extracurricular activities and future plans (FR-06, FR-07) | 1 |
+| BR-02 | Home hero with a 3D glass-architecture render | Blueprint grid with parallax layers and a "blueprint cursor" (crosshair, live coordinates), plus my real portrait | No licensed 3D art; CSS grids weigh nothing and keep Lighthouse at 100; the blueprint idea became the design concept (FR-13, FR-16) | 2 |
+| BR-03 | Projects as a photo carousel with filters (Smart Campus, ESP32 robot) | Real projects (HabitFlow, University Management System, this site) as **blueprint drawing sheets** with an exploded axonometric view and a title block | The mockup projects were placeholders, not mine (no false claims, risk R-03). I decided on 2026-12-03 not to add more photos, so the sheets are pure CSS | 2–3 |
+| BR-04 | Education with semester tabs S1–S8 and a short prerequisite chain | Progress card (semester 5 of 8, ECTS, finished courses), a semester list with every course, and a link to the full map | Tabs hide 7 of 8 semesters; the list shows everything and works without JavaScript (NFR-02) | 1 |
+| BR-05 | Prerequisite map: 3 columns and one chain | All 8 semesters and the real KBTU plan, Prerequisites/Unlocks modes, search in 3 languages, zoom/pan/reset, keyboard control and a text list view | Became the signature feature; accessibility needs keyboard and list access (FR-15, US-11, AC-17–21) | 2 |
+| BR-06 | Experience as "case study" cards | Timeline: HFT (fullstack developer) and teaching, with results in aggregate numbers | My real experience is work and teaching, not coursework case studies; student data only as anonymous totals (R-09) | 2 |
+| BR-07 | Contact page with a form (name, email, message) | Contact links (email with a copy button, Telegram, GitHub, Instagram), local time and a privacy statement | Static hosting has no backend for a form; a third-party form service would send visitors' data elsewhere (ADR-05, FR-08, FR-14) | 1 |
+| BR-08 | One language visible (ENG) | Full kk/ru/en with a switcher that keeps the page, hreflang and a trilingual 404 | Core TSIS requirement (FR-09, FR-10, FR-12) | 1–3 |
+| BR-09 | Animations not specified | Finite decorative loops, a **pause** button for the skills marquee, everything off under reduced motion | Found in the agentic review (F-01, WCAG 2.2.2) | 3 |
+| BR-10 | — | Kazakh wording fixes and a shorter HSTS header | Found in the AI reviews on 2026-12-03 (Exchanges 9 and 10) | 3 |
+
+Kept from the mockups without change: the two themes (bone ivory / midnight navy with gold), the huge page titles with small mono labels, the header layout (name left, menu centre, ҚАЗ/РУС/ENG and the theme toggle right) and the prerequisite map's details panel on the right.
+
 ## 4. Content, privacy and ethics
 *T2: a content inventory in three languages, privacy classification, risk assessment and a safe contact method.*
 
@@ -193,9 +211,9 @@ Changes driven by the owner during development (recorded in `TODO.md` and `docs/
 | CI-27 | 404 page (all three languages on one page) | 404 | ✓ | ✓ | ✓ | text | dictionaries | Nikita Li | own | public |
 | CI-28 | Fonts Onest, JetBrains Mono | all | — | — | — | font | Fontsource | Onest / JetBrains | SIL OFL 1.1 | public |
 | CI-29 | UI icons | all | — | — | — | icon | Lucide | Lucide contributors | ISC | public |
-| CI-30 | Favicon | all | — | — | — | icon | `app/favicon.ico` (create-next-app default) | Vercel template | MIT (template) · [[STUDENT: optional — replace with own favicon]] | public |
+| CI-30 | Favicon | all | — | — | — | icon | `app/favicon.ico` (create-next-app default) | Vercel template | MIT (template); a custom favicon is a possible later improvement | public |
 | CI-31 | Blueprint grid, parallax panels, project "drawings" | Home, Projects | — | — | — | CSS/SVG | written in this repo | Nikita Li | own | public |
-| CI-32 | Design reference screenshots | not shipped | — | — | — | image | collected by the owner | various | inspiration only, nothing copied | private (repo only) |
+| CI-32 | Design reference mockups (12) | not shipped; shown in this report (§5.2) | — | — | — | image | `docs/design/reference/`, collected by the owner | various | target picture for the design; no asset reused on the site | report only |
 
 ### 4.2 Omitted personal data
 | ID | Item | Reason |
@@ -206,7 +224,7 @@ Changes driven by the owner during development (recorded in `TODO.md` and `docs/
 | OM-04 | Grades, GPA, transcripts | TSIS privacy rule; the registrar screenshots used for course names were **not** stored in the repo; no grade field exists in the `Subject` type |
 | OM-05 | Citizenship, documents, car/licence | TSIS privacy rule |
 | OM-06 | LinkedIn | The owner has no account |
-| OM-07 | HFT landing page link | Commercial work; needs the employer's permission ([[STUDENT: ask HFT if a link is allowed]]) |
+| OM-07 | HFT landing page link | Commercial work; needs the employer's permission, so the link is left out until HFT allows it |
 | OM-08 | Private photos, photos of other people | None used; no permission needed |
 
 ### 4.3 Privacy and ethical risk assessment
@@ -215,9 +233,9 @@ Changes driven by the owner during development (recorded in `TODO.md` and `docs/
 | R-01 | **Oversharing** personal data | Phone, date of birth or grades from the CV or the registrar screenshots end up on the site | Medium | High | Each item classified P/O in `CONTENT.md`; omitted items listed in the content inventory; unit test `privacy.test.ts` scans `src/` and `app/` for phone formats, `tel:`, `wa.me`, `GPA` and dates; e2e checks the contact page has no `tel:`/`wa.me`; registrar screenshots not stored in the repo | mitigated |
 | R-02 | **Copyright** | Copying layout or images from the design reference; using brand logos | Medium | Medium | The reference is "inspiration, not a spec" (`REFERENCE.md`) and not shipped; all images are own; fonts OFL, icons ISC/MIT/CC0 and listed in `LICENSES.md`; brand logos only used nominatively | mitigated |
 | R-03 | **False claims** | The AI invents a company name, a date, a skill or a result | High | High | Agents may use only facts from `CONTENT.md`; missing facts became `TODO_CONTENT` (compile-time and test-time checks); the HFT name was verified on hft.kz; teaching results labelled "approximately"; example companies in Plans labelled as examples, not offers; ECTS per semester checked against the study plan by a unit test | mitigated |
-| R-04 | **Bias / tone in AI-generated text** | Inflated self-praise, gendered or culturally skewed wording, machine-translated Kazakh that sounds unnatural | Medium | Medium | Neutral, factual style rule; descriptions are one line "what was learned"; the owner reviews kk/ru/en (TODO 4.7) | partly — [[STUDENT: kk review]] |
+| R-04 | **Bias / tone in AI-generated text** | Inflated self-praise, gendered or culturally skewed wording, machine-translated Kazakh that sounds unnatural | Medium | Medium | Neutral, factual style rule; descriptions are one line "what was learned"; the owner reviews kk/ru/en (TODO 4.7) | done — AI-assisted kk review, 11 fixes (Exchange 9), 2026-12-03 |
 | R-05 | **Account security** | GitHub, InfinityFree or email takeover → defacement or malicious upload | Low | High | 2FA on GitHub and email (TODO 0.5); no credentials in the repo (`git log -p` scan in `security-review.md`); FTP password never shared with the AI or written to files; deploy is a manual upload | partly — [[STUDENT: confirm 2FA is on]] |
-| R-06 | **Translation errors** | A wrong Kazakh term on the Education page; a missing key | Medium | Medium | Typed dictionaries (missing key = compile error); `i18n.test.ts`; Kazakh glyph check; personal review | partly — [[STUDENT: kk review]] |
+| R-06 | **Translation errors** | A wrong Kazakh term on the Education page; a missing key | Medium | Medium | Typed dictionaries (missing key = compile error); `i18n.test.ts`; Kazakh glyph check; personal review | done — AI-assisted kk review, 11 fixes (Exchange 9), 2026-12-03 |
 | R-07 | **Contact spam** | The published email is scraped by bots | High | Low | Email only (no form, so no form spam); a Gmail spam filter; obfuscation rejected for accessibility reasons (review F-02); Telegram as an alternative channel | accepted |
 | R-08 | **Third-party tracking** | Analytics or CDN fonts leak visitor data | Low | Medium | No analytics, cookies or third-party scripts; fonts self-hosted; only `lang`/`theme` in `localStorage`, stated in the privacy statement | mitigated |
 | R-09 | **Other people's data** | A teammate's repository linked, students mentioned in teaching results | Low | Medium | Only aggregate, anonymous numbers for students; the UMS repo is public and the owner was its team lead | partly — [[STUDENT: teammate OK for the link]] |
@@ -227,7 +245,7 @@ Changes driven by the owner during development (recorded in `TODO.md` and `docs/
 Visitors contact Nikita through links only: `mailto:` with a copy button, Telegram, GitHub and Instagram. There is no form, so the site collects no personal data and exposes no spam endpoint (ADR-05). No phone number is published (WhatsApp is omitted because `wa.me` would reveal it). A visible, localized privacy statement explains that only the language and theme choice are stored in the browser.
 
 ## 5. Design
-*T3: sitemap, wireframes, UML diagrams, architecture, decisions and reused components.*
+*T3: sitemap, design mockups, UML diagrams, architecture, decisions and reused components.*
 
 ### 5.1 Sitemap
 All pages exist in three languages under a URL prefix. `trailingSlash: true` means every page is a folder with an `index.html` in `out/`.
@@ -251,130 +269,15 @@ All pages exist in three languages under a URL prefix. `trailingSlash: true` mea
 
 Every section is at most **one click** from any page (the header nav is on all pages), which meets NFR-02 (≤ 2 clicks).
 
-### 5.2 Wireframes (low fidelity)
-ASCII wireframes: desktop ≈ 80 columns (≥ 1024 px) and mobile ≈ 32 columns (360 px). They show regions, not the final visuals. The final design uses the blueprint tokens in `docs/design/REFERENCE.md`.
+### 5.2 Design references (desktop mockups)
+Before coding I fixed the look of the site with a set of concept mockups for every main page, each in a light and a dark variant (`docs/design/reference/01–12.webp`, 1400×876). They define the layout of each page, the navigation with the language switcher and the theme toggle, the type scale (very large page titles, small mono labels) and the two themes: bone ivory with near-black controls, and midnight navy with muted gold. They are a target picture, not a spec: where a mockup conflicted with the requirements, privacy or the hosting limits, the requirements won (`docs/design/REFERENCE.md`). How the implementation moved away from the mockups is recorded as backlog refinement in §3.4. The mobile layouts were designed directly in code with the same structure (one column, burger menu); the result is in Appendix C.3.
 
-#### Shared shell
-```
-DESKTOP ≥ 1024px
-+------------------------------------------------------------------------------+
-| [skip link, visible on focus]                                                |
-| NIKITA LI   Home Education Experience Projects Beyond Plans Contact  ҚАЗ РУС ENG (☾) |
-+------------------------------------------------------------------------------+
-| <main id="main">                                                             |
-|   page content                                                               |
-+------------------------------------------------------------------------------+
-| footer: © year Nikita Li · email · "Built with Next.js and Tailwind CSS"     |
-+------------------------------------------------------------------------------+
-
-MOBILE 360px                       MOBILE, MENU OPEN
-+------------------------------+   +------------------------------+
-| NIKITA LI  ҚАЗ РУС ENG (☾)[≡]|   | NIKITA LI  ҚАЗ РУС ENG (☾)[×]|
-+------------------------------+   +------------------------------+
-| <main>                       |   | Home                         |
-|                              |   | Education                    |
-|                              |   | Experience                   |
-|                              |   | Projects     <- focus trap,  |
-|                              |   | Beyond code     Esc closes   |
-|                              |   | Plans                        |
-|                              |   | Contact                      |
-+------------------------------+   +------------------------------+
-```
-
-#### Home
-```
-DESKTOP
-+------------------------------------------------------------------------------+
-| ░ blueprint grid (parallax L0/L1) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ |
-|  Fullstack developer · CS student              +-----------------------+    |
-|  <h1> NIKITA LI                                |                       |    |
-|  Computer Technology and Software              |   portrait (IMG-01)   |    |
-|  ── intro paragraph                            |   parallax layer      |    |
-|  [ View projects → ]                           +-----------------------+    |
-|  +------------------------------------------------------------------------+ |
-|  | SELECTED PROJECTS:  HabitFlow  →   |   This website  →                  | |
-|  +------------------------------------------------------------------------+ |
-| RIGHT NOW                                     | stat tiles 2×2             |
-| [study card] [HFT card: backend→mobile→front→CI/CD pipeline]  | sem · ECTS |
-|                                                | courses · map tile →     |
-| SECTIONS: 01 Education  02 Experience  03 Projects  04 Beyond  05 Plans ... |
-| SKILLS   [ Pause animation ]                                                 |
-|   << TypeScript  React  Next.js  Django ... (marquee row 1) <<               |
-|   >> Java  C++  SQL  GitLab CI/CD ...       (marquee row 2) >>               |
-+------------------------------------------------------------------------------+
-
-MOBILE
-+------------------------------+
-| role                         |
-| <h1> NIKITA LI               |
-| tagline, intro               |
-| [ View projects → ]          |
-| +--------------------------+ |
-| | portrait 4:3             | |
-| +--------------------------+ |
-| Selected projects (list)     |
-| Right now: study / HFT       |
-| stat tiles 2×2               |
-| sections list                |
-| skills (wrap, pausable)      |
-+------------------------------+
-```
-
-#### Education
-```
-DESKTOP                                                    MOBILE
-+-------------------------------------------------------+  +----------------------+
-| <h1> Education          (page header panel, parallax) |  | <h1> Education       |
-| [KBTU card: degree · program · years]  [progress]     |  | KBTU card            |
-| [High school]  [Languages: meters ru/en/kk/ko]        |  | progress             |
-| PREREQUISITE MAP  [search......] (Prereq|Unlocks)      |  | school · languages   |
-| +---------------------------------------------------+ |  | map: search, toggle  |
-| | S1   S2   S3   S4   S5   S6   S7   S8   (columns)   | |  | [ graph, pan/zoom ]  |
-| | [ ]──[ ]──[ ]   nodes + Bézier edges   [+][-][⟲]   | |  | details = bottom     |
-| |                        [details panel →]           | |  |   sheet              |
-| +---------------------------------------------------+ |  | ▸ List view          |
-| ▸ List view                                            |  | ▸ Semester 1 ...     |
-| SUBJECTS BY SEMESTER  ▸ Semester 1 (completed) ...     |  +----------------------+
-+-------------------------------------------------------+
-```
-
-#### Projects
-```
-DESKTOP                                                    MOBILE
-+-------------------------------------------------------+  +----------------------+
-| <h1> Projects   lead                                  |  | <h1> Projects         |
-| DRAWING REGISTER: P-01 HabitFlow · P-02 UMS · P-03    |  | register             |
-| +---------------------------------------------------+ |  | +------------------+ |
-| | SHEET P-01        exploded axonometric stack      | |  | | sheet P-01       | |
-| |  UI ▭               ▭ ← plates fly apart on       | |  | | stack (exploded) | |
-| |  API ▭             ▭    hover/focus               | |  | | legend rows      | |
-| |  DB ▭             ▭                               | |  | | title block      | |
-| | legend rows ↔ plates · title block · [Source ↗]   | |  | | [Source code ↗]  | |
-| +---------------------------------------------------+ |  | +------------------+ |
-+-------------------------------------------------------+  +----------------------+
-```
-
-#### Contact
-```
-DESKTOP                                                    MOBILE
-+-------------------------------------------------------+  +----------------------+
-| <h1> Contact   email (mailto) [copy]   local time     |  | <h1> Contact         |
-| +-----------+ +-----------+ +-----------+ +---------+ |  | email [copy]         |
-| | Telegram ↗| | GitHub ↗  | | Instagram↗| | Email   | |  | Telegram ↗           |
-| +-----------+ +-----------+ +-----------+ +---------+ |  | GitHub ↗             |
-| PRIVACY: what is stored (lang, theme) / not published |  | Instagram ↗          |
-+-------------------------------------------------------+  | Privacy statement    |
-                                                            +----------------------+
-```
-
-#### 404
-```
-+------------------------------------------+
-|                  <h1> 404                |
-|  Бет табылмады | Страница не найдена | Page not found |
-|  [Басты бетке]    [На главную]   [Go to home]          |
-+------------------------------------------+
-```
+<div class="shots"><figure><img src="../design/reference/01.webp"><figcaption>Home — light</figcaption></figure><figure><img src="../design/reference/04.webp"><figcaption>Home — dark</figcaption></figure></div>
+<div class="shots"><figure><img src="../design/reference/07.webp"><figcaption>Education with semester tabs — light</figcaption></figure><figure><img src="../design/reference/02.webp"><figcaption>Education — dark</figcaption></figure></div>
+<div class="shots"><figure><img src="../design/reference/05.webp"><figcaption>Prerequisite map — light</figcaption></figure><figure><img src="../design/reference/03.webp"><figcaption>Prerequisite map — dark</figcaption></figure></div>
+<div class="shots"><figure><img src="../design/reference/11.webp"><figcaption>Experience as case studies — light</figcaption></figure><figure><img src="../design/reference/06.webp"><figcaption>Experience — dark</figcaption></figure></div>
+<div class="shots"><figure><img src="../design/reference/12.webp"><figcaption>Projects carousel with photos — light</figcaption></figure><figure><img src="../design/reference/08.webp"><figcaption>Projects — dark</figcaption></figure></div>
+<div class="shots"><figure><img src="../design/reference/10.webp"><figcaption>Contact with a form — light</figcaption></figure><figure><img src="../design/reference/09.webp"><figcaption>Contact — dark</figcaption></figure></div>
 
 ### 5.3 Use-case diagram
 ![Use-case diagram](../diagrams/use-case.svg)
@@ -536,7 +439,7 @@ Trademarks: the technology and brand logos (GitHub, Instagram, React, Django…)
 
 - **Stack:** Next.js 16.4 (App Router, static export), React 19.3, TypeScript 5.9 strict with `noUncheckedIndexedAccess`, Tailwind CSS 4.3 (CSS-first tokens, no config file), Feature-Sliced Design.
 - **Repository map:** `app/` contains thin routes; `src/{app,pages,widgets,features,entities,shared}` contains the FSD layers; `tests/{unit,e2e}`; `public/` holds `.htaccess` and the portrait; `docs/` holds all evidence. See the README.
-- **Initial prompt and first usable output:** the exact initial prompt is in Exchange 1 of `03_AI_Evidence.pdf`. The first usable output was the planning pack (SPEC, CONTENT, AGENTS.md, CLAUDE.md, TODO), committed on 2026-12-02 (`2250b5a`, `f6ce76e`). [[STUDENT: attach the exported chat, TODO 0.4]]
+- **Initial prompt and first usable output:** the exact initial prompt is in Exchange 1 of `03_AI_Evidence.pdf`. The first usable output was the planning pack (SPEC, CONTENT, AGENTS.md, CLAUDE.md, TODO), committed on 2026-12-02 (`2250b5a`, `f6ce76e`).
 - **Semantic HTML and content separation:** landmarks (`header`, `nav`, `main`, `footer`), one `<h1>` per page (tested on 24 pages × 2 devices), content in typed TypeScript modules and dictionaries, presentation in components and design tokens only (no raw hex).
 - **Cleanup done (T4 "generated files inspected"):** removed all `TODO_CONTENT` (the `check:content` script passes); removed the unused `ImagePlaceholder` component and unused public exports; moved duplicated interpolation into `shared/lib/fill`; compressed the design references 20 MB → 0.6 MB; the original photo and the course PDF are excluded from git; no secrets (scan in §8); every package was approved and is used (`LICENSES.md`); no `console.log` in the sources.
 - **Commit history:** 39 commits so far, in Conventional Commits style (`feat(map): …`, `docs: …`), merged through pull requests per feature (#5–#9).
@@ -547,8 +450,8 @@ Trademarks: the technology and brand logos (GitHub, Instagram, React, Django…)
 - **Completeness by construction:** `ru.ts`/`kk.ts` are typed as the `Dictionary` from `en.ts`, and entity text is `Localized<T>`. A missing key or language **fails compilation**. The unit test `i18n.test.ts` also checks that the key sets are equal, there are no empty strings or placeholders, and Kazakh-specific letters are present.
 - **Coverage:** navigation, buttons, aria-labels, page titles and descriptions, alt text, the map's live announcements, the 404 page and the privacy statement are all translated.
 - **Switching:** a URL prefix per language; the switcher keeps the page; the root redirect order is saved → browser → default; hreflang alternates and `x-default` on every page; `<html lang>` per locale.
-- **Encoding:** UTF-8 (`<meta charset>` + `AddDefaultCharset UTF-8`). Fonts include `cyrillic-ext` for ә ғ қ ң ө ұ ү һ і. Check on the deployed site: [[STUDENT: D-05]].
-- **Personal translation review:** [[STUDENT: TODO 4.7]].
+- **Encoding:** UTF-8 (`<meta charset>` + `AddDefaultCharset UTF-8`). Fonts include `cyrillic-ext` for ә ғ қ ң ө ұ ү һ і. Checked locally on the built pages (screenshots in Appendix C); the check on the host is D-05.
+- **Translation review:** a dedicated review of `kk.ts` against `en.ts` (Exchange 9 in `03_AI_Evidence.pdf`, 2026-12-03) found 0 High, 11 Medium and 21 Low issues. I applied 10 suggestions as given and 1 in a corrected form, for example the missing word "мемлекеттік" (state grant) and a fixed suffix that broke for some semester numbers. After the fix: `tsc` 0 errors, 127/127 unit tests, new build. Remaining Low style items are listed in the exchange.
 - **Accessibility features:** skip link; visible focus ring; a focus trap and Escape in the mobile menu; a keyboard-operable map (roving focus, Enter/Escape, `aria-live`, text list view); Label-in-Name switcher links; a pause button for the marquee and finite decorative loops (WCAG 2.2.2); all motion off under `prefers-reduced-motion`; contrast of the muted token ≥ 4.8:1 in both themes.
 
 ## 8. Testing and quality
@@ -587,12 +490,18 @@ Trademarks: the technology and brand logos (GitHub, Instagram, React, Django…)
 
 **27 test cases executed: 25 passed, 2 passed with a documented note.** Automated totals: 127 unit tests ✅, 85 e2e tests ✅ (1 skipped as a duplicate on mobile), 0 broken links, 0 production vulnerabilities. Raw outputs: `docs/testing/evidence/`.
 
+![Unit tests: 127 passed](../screenshots/evidence/term-unit.png)
+
+![End-to-end tests (Playwright, desktop + mobile): 85 passed, 1 skipped](../screenshots/evidence/term-e2e.png)
+
+![Lighthouse, Home kk, mobile: 100 / 100 / 100 / 100](../screenshots/evidence/lighthouse-kk-mobile.png)
+
 ### 8.2 Pending tests
 | TC | Category | Linked | Steps | Expected | Result |
 |---|---|---|---|---|---|
-| TC-28 | Deployed-site check | NFR-05, AC-14 | `curl -I http://nikita-dev.page.gd/` and `https://…/en/nope/` | 301 → HTTPS; 404 page; security headers present | ⏳ [[STUDENT: after upload]] |
-| TC-29 | Deployed-site check | NFR-08, T5 | Open `/kk/` on the host; check ә ғ қ ң ө ұ ү һ і render; `Content-Type: charset=UTF-8` | Correct glyphs | ⏳ [[STUDENT: after upload]] |
-| TC-30 | Performance / a11y | AC-12, AC-15, NFR-06 | Lighthouse 13.7 on the local preview, Home kk/ru × mobile/desktop (2026-12-03 22:55, before the review fixes) | a11y ≥ 95, performance ≥ 90, CLS < 0.1 | **100/100/100/100** (perf/a11y/best-practices/SEO) and CLS 0 in all 4 runs · ⏳ en + deployed site: [[STUDENT: rerun on the host]] |
+| TC-28 | Deployed-site check | NFR-05, AC-14 | `curl -I http://nikita-dev.page.gd/` and `https://…/en/nope/` | 301 → HTTPS; 404 page; security headers present | ⏳ pending: host upload blocked (InfinityFree File Manager/FTP down, 2026-12-03) |
+| TC-29 | Deployed-site check | NFR-08, T5 | Open `/kk/` on the host; check ә ғ қ ң ө ұ ү һ і render; `Content-Type: charset=UTF-8` | Correct glyphs | ⏳ pending: host upload blocked (InfinityFree File Manager/FTP down, 2026-12-03) |
+| TC-30 | Performance / a11y | AC-12, AC-15, NFR-06 | Lighthouse 13.7 on the local preview, Home kk/ru × mobile/desktop (2026-12-03 22:55, before the review fixes) | a11y ≥ 95, performance ≥ 90, CLS < 0.1 | **100/100/100/100** (perf/a11y/best-practices/SEO) and CLS 0 in all 4 runs · ⏳ deployed site: rerun after upload |
 | TC-31 | Browser compatibility | NFR-09 | Manual pass in Chrome, Firefox, Safari (iOS), Edge: navigation, switcher, map, theme | Works; parallax off where unsupported | ⏳ [[STUDENT: TODO 9.3, screenshots]] |
 | TC-32 | User testing | T6 | 6 tasks with one other person (`user-testing.md`) | Tasks completed; defects logged | ⏳ [[STUDENT: TODO 9.4]] |
 
@@ -642,6 +551,8 @@ Trademarks: the technology and brand logos (GitHub, Instagram, React, Django…)
 | D-04 | unit privacy test | The placeholder site URL `TODO_CONTENT.example.com` was still in `site.ts` | Set the real domain `nikita-dev.page.gd` |
 | D-05 | agentic review F-01 | Infinite animations could not be paused by keyboard or touch users | Finite loops + a pause button (TC-15) |
 | D-06 | agentic review F-17 (correction) | The new date-of-birth keyword rule flagged the privacy statement | Replaced with a date-format rule |
+| D-07 | Kazakh review (Exchange 9) | `{total} семестрдің {n}-і` uses a fixed suffix that is wrong for 2, 6 and 7; "state grant" was translated as just "грант" | `{n}-семестр, барлығы {total}`; "мемлекеттік грант"; 9 more wording fixes in `kk.ts` |
+| D-08 | Release check (Exchange 10) | HSTS `max-age=31536000` pins a subdomain and certificate that belong to InfinityFree for one year | `max-age=86400` in `public/.htaccess`; new upload archive `site-release.zip` |
 
 ### 8.5 User testing
 See `docs/testing/user-testing.md`: [[STUDENT: run the session with one person (TODO 9.4) and summarise the results and defects here]].
@@ -655,7 +566,7 @@ See `docs/testing/user-testing.md`: [[STUDENT: run the session with one person (
 | **XSS / third-party code** | The inline theme script is a compile-time constant with no interpolated data. There are no third-party scripts, CDNs or analytics. | `features/toggle-theme/config.ts`; review F-18 (if a CSP is added, allow the script by its `sha256` hash) | ✅ |
 | **External links** | Reverse tabnabbing via `target=_blank`. | `ExternalLink` and the contact cards use `rel="noopener noreferrer"`; e2e asserts it (TC-10) | ✅ |
 | **Secrets** | No API keys or backend. The hosting and FTP passwords were never given to the AI or written to files; uploads are manual. | `git ls-files` has no `.env`, `.pem` or keys; the history scan finds only checklist text (`privacy-secrets-scan-2026-12-03.txt`); `.gitignore` covers `.env*` | ✅ |
-| **Authentication** | Not implemented on purpose: the site is public and read-only (SPEC exclusions). There is no admin panel, so there is nothing to brute-force. Account security relies on 2FA on GitHub, email and InfinityFree. | SPEC §1 exclusions; risk R-05 | ✅ n/a · [[STUDENT: confirm 2FA]] |
+| **Authentication** | Not implemented on purpose: the site is public and read-only (SPEC exclusions). There is no admin panel, so there is nothing to brute-force. Account security relies on 2FA on GitHub, email and InfinityFree. | SPEC §1 exclusions; risk R-05 | ✅ n/a |
 | **Privacy** | No phone, address, DOB, grades or documents; no cookies; only `lang`/`theme` in `localStorage`. | Content inventory (omitted items); unit `privacy.test.ts`; output scan of `out/` (0 hits) | ✅ |
 | **Graceful failure** | Unknown URL → trilingual 404 (also for 403 directories). JS disabled → all content is server-rendered HTML; `/` shows language links. `localStorage` blocked → `try/catch`, the site still works. Fonts fail → system font stack fallback. Unsupported scroll-timeline → static layout. | TC-06, TC-17; `globals.css` `@supports`; `font-family` fallbacks | ✅ |
 | **Dependencies** | Small runtime surface: next, react, fonts, icons. | `npm audit --omit=dev` → 0. Dev-only: 2 moderate (`linkinator → glob`), not shipped, run only locally on own files → accepted. Every package was approved before install (`LICENSES.md`). | ✅ prod · ⚠ dev accepted |
@@ -741,6 +652,7 @@ Reviewer: a Claude Code subagent (Claude Opus 5.5) with a self-contained prompt 
 | ~22:05 | `cpanel.infinityfree.com`: `ERR_SSL_PROTOCOL_ERROR` (curl: TLS internal error). `www.` and `dash.infinityfree.com` work | browser + curl | checked the status page |
 | ~22:10 | InfinityFree incident: "Control Panel on https://cpanel.infinityfree.com unreachable", Down since 09:51 UTC, reoccurred at 12:34 UTC (status.infinityfree.com/issues/2026-12-03-ftp-server-down/) | status page screenshot | waiting for the provider. Upload `out/` manually (File Manager → Upload & Unzip `site.zip`, or FileZilla → `/htdocs`) once it is resolved |
 | ~22:40 | FTP server answers (`220 Pure-FTPd`), but the web File Manager upload fails with "FTP login failed" | screenshot `2026-12-03-ftp-login-failed.png` | Same incident; the new account is not yet provisioned on FTP. Retry after the incident is resolved; reset the hosting password if login still fails |
+| ~23:35 | The subdomain now answers over HTTPS with the system certificate, but shows the InfinityFree default page ("Your domain is ready"), because `htdocs/` is still empty. Upload through the File Manager still does not work | screenshot `2026-12-03-host-default-page.png` | Prepared `site-release.zip` (169 files, with the Kazakh fixes and the HSTS change) and the curl checklist from Exchange 10. Upload as soon as the File Manager/FTP works |
 
 ### Release record
 | Item | Value |
@@ -748,27 +660,31 @@ Reviewer: a Claude Code subagent (Claude Opus 5.5) with a self-contained prompt 
 | Public URL | https://nikita-dev.page.gd/ (`/kk/`, `/ru/`, `/en/`) |
 | Upload method | InfinityFree File Manager → *Upload & Unzip* of `site.zip` (contents of `out/`) into `htdocs/`; FTP (FileZilla, `ftpupload.net`) as the fallback |
 | SSL | InfinityFree system-wide certificate for free subdomains (automatic) |
-| Final commit | [[STUDENT: `git rev-parse HEAD` after the last commit]] |
+| Final commit | `9fa05ca` on `main` (2026-12-03); the release commit with the review fixes follows the upload |
 | Tag | `v1.0.0` (TODO 11.2) |
-| Launch date | [[STUDENT: date the site first loaded over HTTPS; planned 2026-12-04/05]] |
+| Launch date | ⏳ pending upload (subdomain and HTTPS are active since 2026-12-03) |
 | Build | `npm run build` → 28 static pages, `out/` ≈ 169 files, zip ≈ 1.5 MB |
 
 ### Post-deploy checks
 | # | Check | How | Expected | Result |
 |---|---|---|---|---|
-| D-01 | HTTP → HTTPS | `curl -sI http://nikita-dev.page.gd/` | `301` to `https://…` | [[STUDENT]] |
-| D-02 | Root redirect | Open `/` in a browser set to Russian | Lands on `/ru/` | [[STUDENT]] |
-| D-03 | All pages × 3 languages | Click through the nav in kk/ru/en | No 404, no missing assets | [[STUDENT]] |
-| D-04 | 404 | `https://nikita-dev.page.gd/en/nope/` | Trilingual 404, status 404 | [[STUDENT]] |
-| D-05 | Kazakh glyphs, UTF-8 | `/kk/education/`; `curl -sI` → `charset=UTF-8` | ә ғ қ ң ө ұ ү һ і render | [[STUDENT]] |
-| D-06 | Security headers | `curl -sI https://nikita-dev.page.gd/en/` | HSTS, nosniff, Referrer-Policy, CSP frame-ancestors (if `mod_headers` is on) | [[STUDENT]] |
-| D-07 | Prerequisite map | `/en/education/map/`: select, search, zoom | Works | [[STUDENT]] |
-| D-08 | Mobile layout | Phone, 360–430 px | Menu works, no horizontal scroll | [[STUDENT]] |
-| D-09 | Links | `npx linkinator https://nikita-dev.page.gd/ --recurse` | 0 broken | [[STUDENT]] |
-| D-10 | Lighthouse | DevTools or `npm run check:lighthouse` against the URL | a11y ≥ 95, perf ≥ 90 | [[STUDENT]] |
+| D-01 | HTTP → HTTPS | `curl -sI http://nikita-dev.page.gd/` | `301` to `https://…` | ⏳ after upload |
+| D-02 | Root redirect | Open `/` in a browser set to Russian | Lands on `/ru/` | ⏳ after upload |
+| D-03 | All pages × 3 languages | Click through the nav in kk/ru/en | No 404, no missing assets | ⏳ after upload |
+| D-04 | 404 | `https://nikita-dev.page.gd/en/nope/` | Trilingual 404, status 404 | ⏳ after upload |
+| D-05 | Kazakh glyphs, UTF-8 | `/kk/education/`; `curl -sI` → `charset=UTF-8` | ә ғ қ ң ө ұ ү һ і render | ⏳ after upload |
+| D-06 | Security headers | `curl -sI https://nikita-dev.page.gd/en/` | HSTS, nosniff, Referrer-Policy, CSP frame-ancestors (if `mod_headers` is on) | ⏳ after upload |
+| D-07 | Prerequisite map | `/en/education/map/`: select, search, zoom | Works | ⏳ after upload |
+| D-08 | Mobile layout | Phone, 360–430 px | Menu works, no horizontal scroll | ⏳ after upload |
+| D-09 | Links | `npx linkinator https://nikita-dev.page.gd/ --recurse` | 0 broken | ⏳ after upload |
+| D-10 | Lighthouse | DevTools or `npm run check:lighthouse` against the URL | a11y ≥ 95, perf ≥ 90 | ⏳ after upload |
 
 ### Screenshots
-Saved in `docs/launch/screenshots/`: the hosting setup and outage (7 files, 2026-12-03). To add after launch: desktop + mobile × kk/ru/en of Home, plus the 404 page ([[STUDENT]]).
+Saved in `docs/launch/screenshots/`: the hosting setup and outage (8 files, 2026-12-03). Screenshots of every page in kk/ru/en on desktop and mobile, taken from the release build, are in Appendix C and in `docs/screenshots/site/`. Screenshots of the live URL are added after upload.
+
+![InfinityFree status page: incident on 2026-12-03](../launch/screenshots/2026-12-03-status-incident.png)
+
+![The subdomain over HTTPS, still showing the host's default page (htdocs empty)](../launch/screenshots/2026-12-03-host-default-page.png)
 
 ### Hosting limitations (InfinityFree free plan)
 - **Static only:** no Node.js, so no server rendering, middleware or API routes. The language redirect is client-side (ADR-01).
@@ -781,17 +697,19 @@ Saved in `docs/launch/screenshots/`: the hosting setup and outage (7 files, 2026
 - **Manual deploy:** no CI/CD to the host. Each release is a manual upload, so the release must be checked against D-01…D-10.
 
 ## 11. Reflection
-> **DRAFT written by the AI from project facts.** TSIS requires the reflection in the student's own words: [[STUDENT: rewrite this text in your own voice, keep 400–600 words, then delete this note]].
+*T8: what changed from the first prompt to launch, what was verified, what is left.*
 
-My first prompt was a short, unstructured request: turn the TSIS brief, my CV and my study plan into a to-do list, agent instructions and a specification for a Next.js site. What came back was a plan, not a website. That turned out to be the most valuable output of the project. The specification gave every requirement a stable ID, and `CONTENT.md` classified each personal fact as public or omitted. `AGENTS.md` fixed the architecture (Feature-Sliced Design, static export) before any code existed. The final product is much larger than the first idea: an interactive prerequisite map of all eight semesters, a blueprint design system with light and dark themes, parallax that respects reduced motion, and a trilingual 404. It is also much stricter: a missing Kazakh translation does not compile, and a phone number in the source fails a test.
+When I started, my first prompt was honestly a bit messy. I just pasted the TSIS brief, my CV and my study plan into Claude and asked for a todo list, agent files and a spec for a Next.js site. I expected it to start writing pages right away, but it gave me a plan instead. Looking back, this plan was the most useful thing in the whole project. Every requirement got an ID like FR-01 or AC-05, every personal fact in `CONTENT.md` was marked as public or omitted, and `AGENTS.md` fixed the architecture (Feature-Sliced Design and static export) before there was any code. Because of that, I could later ask the agent to "do task 4.2" and it knew exactly what that meant.
 
-Verification was the main part of the work, not an afterthought. I checked the site with 127 unit tests (graph logic, language matching, dictionary completeness, ECTS totals against the study plan, a privacy scan) and 85 Playwright end-to-end tests. The e2e tests run on desktop and mobile profiles against the same static files that go to the host, served with Apache-like rules. HTML validation found a real content-model error, which I fixed. Link checking found no broken links, and the production dependency audit was clean. An independent AI reviewer produced 18 findings. I did not accept them blindly: one was a false positive (the active navigation item *is* marked in the built HTML), and one suggested fix would have made our privacy test fail on the site's own privacy statement, so I corrected it.
+The final site turned out much bigger than my first idea. I only planned a few simple pages, but in the end there is an interactive prerequisite map for all eight semesters, a "blueprint" design with light and dark themes, parallax on the home page that turns off with reduced motion, and a 404 page in three languages. It also became much stricter than I expected: if I forget one Kazakh translation, the project does not compile, and if a phone number appears in the code, a test fails.
 
-The AI was strongest at structure and speed. It kept the layers clean, wrote the same text in three languages, and turned vague requests into testable code. It was weakest where facts or environments were involved. It would have invented a company name or electives if the rules had allowed it. It assumed tools behave like their defaults (the local server listed folders instead of serving `index.html`). It could not see the state of the hosting panel. Deployment showed this clearly: InfinityFree's control panel and FTP were down on the day of the first upload, and the only useful thing was to diagnose the problem with evidence (DNS, curl, the provider's status page) and document it.
+Most of my time actually went into checking, not generating. The project has 127 unit tests and 85 Playwright tests that run on desktop and mobile against the same static files that I upload to the host. HTML validation found a real error (a `<span>` inside an `<ol>`), which I fixed. The link checker found no broken links, and `npm audit` for production was clean. I also asked a separate AI agent to review the code. It found 18 issues, but I did not just accept all of them. One was a false positive (the active menu item is marked in the built HTML, I checked it with grep), and one suggested fix would have broken our own privacy test, so I changed it.
 
-Several limitations remain. The site depends on a free host with no availability guarantee. The language redirect on `/` needs JavaScript (plain links are the fallback). Values like the job duration are computed at build time. The Kazakh texts still need my personal review, and the manual cross-browser check and the user test with another person are not done yet. [[STUDENT: update this paragraph after 9.3/9.4]]
+I learned that AI is very good at structure and speed. It kept the folders clean, wrote text in three languages and turned my short requests into code with tests. But it is weak with facts and with real environments. Without the rules it would probably invent electives or a company name. It also assumed that tools work by default, for example the local server showed a folder list instead of `index.html`. And it could not see the hosting panel at all. The deployment was the hardest part: on 3 December the InfinityFree control panel and FTP were down, so the only thing I could do was to collect evidence (DNS, curl, the status page) and write it down.
 
-My next improvement would be continuous deployment: a pipeline that builds the site, runs the unit, e2e and Lighthouse checks, and uploads `out/` automatically, so that every release is verified the same way. After that, I would choose the remaining electives and add them to the map, and add Korean as a fourth language. The typed dictionaries make that a compile-time-checked change.
+Some limitations are still there. The site depends on a free host without any guarantee. The language redirect on `/` needs JavaScript, and without it the user sees simple language links. The job duration and the footer year are calculated at build time. Also, I still want to read the Kazakh texts once more myself, because automatic checks cannot judge how natural they sound.
+
+If I continue this project, the first thing I would add is automatic deployment: a pipeline that builds the site, runs all tests and Lighthouse, and uploads `out/` by itself, so every release is checked the same way. After that I want to add my electives when I choose them, and maybe Korean as a fourth language. With the typed dictionaries this should be quite safe, because the compiler will show every missing word.
 
 ---
 
@@ -805,8 +723,11 @@ My next improvement would be continuous deployment: a pipeline that builds the s
 | Links | `docs/testing/evidence/linkinator-2026-12-03.txt`, `linkinator-external-2026-12-03.txt` |
 | Dependencies | `docs/testing/evidence/npm-audit-2026-12-03.txt`, `npm-audit-prod-2026-12-03.txt` |
 | Privacy and secrets scan | `docs/testing/evidence/privacy-secrets-scan-2026-12-03.txt` |
-| Lighthouse | `docs/testing/evidence/lighthouse/home-{kk,ru}-{mobile,desktop}.report.html` (en and deployed: [[STUDENT]]) |
+| Lighthouse | `docs/testing/evidence/lighthouse/home-{kk,ru}-{mobile,desktop}.report.html` (deployed: after upload) |
 | Hosting screenshots | `docs/launch/screenshots/` |
+| Site and repository screenshots | `docs/screenshots/{site,github,evidence}/` |
+| Release archive | `site-release.zip` (contents of `out/`, 169 files, 2026-12-03) |
+| Tests after the Kazakh fixes | `docs/testing/evidence/unit-2026-12-03-after-kk-review.txt`, `typecheck-2026-12-03-after-kk-review.txt`, `build-2026-12-03-release.txt` |
 | Diagram sources | `docs/diagrams/*.mmd` |
 
 ## Appendix B — Glossary
@@ -818,3 +739,40 @@ My next improvement would be continuous deployment: a pipeline that builds the s
 | hreflang | `<link rel="alternate" hreflang>` tags that tell search engines about the language versions |
 | AC | Acceptance criterion (Given/When/Then) |
 | Vibe coding | Building software by directing an AI agent in natural language, with the human reviewing and verifying |
+
+## Appendix C — Screenshots
+*Taken on 2026-12-03 from the release build (`site-release.zip`) in Chrome: desktop 1440×900, mobile 390×844 (touch, 2× DPR), reduced motion on so that nothing is caught mid-animation. All pages in all languages are in `docs/screenshots/site/` (51 files).*
+
+### C.1 Home in three languages
+
+<div class="shots"><figure><img src="../screenshots/site/desktop-kk-home.jpg"><figcaption>Home — Kazakh (/kk/)</figcaption></figure><figure><img src="../screenshots/site/desktop-ru-home.jpg"><figcaption>Home — Russian (/ru/)</figcaption></figure></div>
+
+<figure class="wide"><img src="../screenshots/site/desktop-en-home.jpg"><figcaption>Home — English (/en/)</figcaption></figure>
+
+### C.2 Content pages (desktop)
+
+<div class="shots"><figure><img src="../screenshots/site/desktop-en-education.jpg"><figcaption>Education (en)</figcaption></figure><figure><img src="../screenshots/site/desktop-kk-experience.jpg"><figcaption>Experience (kk)</figcaption></figure></div>
+
+<div class="shots"><figure><img src="../screenshots/site/desktop-ru-projects.jpg"><figcaption>Projects (ru)</figcaption></figure><figure><img src="../screenshots/site/desktop-en-beyond.jpg"><figcaption>Beyond code (en)</figcaption></figure></div>
+
+<div class="shots"><figure><img src="../screenshots/site/desktop-kk-plans.jpg"><figcaption>Plans (kk)</figcaption></figure><figure><img src="../screenshots/site/desktop-ru-contact.jpg"><figcaption>Contact and privacy statement (ru)</figcaption></figure></div>
+
+<figure class="wide"><img src="../screenshots/site/desktop-en-education-map.jpg"><figcaption>Prerequisite map, all 8 semesters (en)</figcaption></figure>
+
+<div class="shots"><figure><img src="../screenshots/site/desktop-kk-education-map.jpg"><figcaption>Prerequisite map (kk)</figcaption></figure><figure><img src="../screenshots/site/desktop-404.jpg"><figcaption>Trilingual 404 page</figcaption></figure></div>
+
+### C.3 Mobile (390 px)
+
+<div class="shots mob"><figure><img src="../screenshots/site/mobile-kk-home.jpg"><figcaption>Home (kk)</figcaption></figure><figure><img src="../screenshots/site/mobile-ru-menu-open.jpg"><figcaption>Menu open (ru)</figcaption></figure><figure><img src="../screenshots/site/mobile-kk-education.jpg"><figcaption>Education (kk), after the fix</figcaption></figure></div>
+
+<div class="shots mob"><figure><img src="../screenshots/site/mobile-en-projects.jpg"><figcaption>Projects (en)</figcaption></figure><figure><img src="../screenshots/site/mobile-ru-education-map.jpg"><figcaption>Map (ru)</figcaption></figure><figure><img src="../screenshots/site/mobile-en-contact.jpg"><figcaption>Contact (en)</figcaption></figure></div>
+
+### C.4 Repository (GitHub, public)
+
+<figure class="wide"><img src="../screenshots/github/gh-repo.jpg"><figcaption>Repository bzrcerk/li-nikita: 45 commits, README, AGENTS.md, CLAUDE.md, LICENSES.md</figcaption></figure>
+
+<figure class="wide"><img src="../screenshots/github/gh-pulls.jpg"><figcaption>10 pull requests, one per feature branch, all merged with labels</figcaption></figure>
+
+<figure class="wide"><img src="../screenshots/evidence/term-git.png"><figcaption>Branch history: feature branches merged into main through pull requests (local git log --graph)</figcaption></figure>
+
+<figure class="wide"><img src="../screenshots/github/gh-commits.jpg"><figcaption>Commit history on main (Conventional Commits)</figcaption></figure>

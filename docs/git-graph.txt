@@ -1,0 +1,119 @@
+*   9fa05ca 12-03 23:26 Merge pull request #10 from bzrcerk/feat/quality-launch-docs (HEAD -> main, origin/main, origin/HEAD)
+|\  
+| * 0756150 12-03 23:26 docs: TSIS report, evidence, review decisions and presentation (origin/feat/quality-launch-docs, feat/quality-launch-docs)
+| * e8c025b 12-03 23:26 test: Vitest unit suite, Playwright e2e and quality tooling
+| * 6aea1ef 12-03 23:26 refactor: apply agentic review findings
+| * 122f052 12-03 23:26 feat(content): semesters 7–8, electives, HFT, Instagram and portrait
+| * f7a176c 12-03 23:26 feat(app): trilingual 404, .htaccess and mobile-nav focus trap
+|/  
+*   6273f78 12-02 23:05 Merge pull request #9 from bzrcerk/feat/contact-i18n
+|\  
+| * 80146f2 12-02 22:55 style: add blueprint theme tokens
+| * dbf76d1 12-02 22:54 docs(content): update content source and project data
+| * 36bcc13 12-02 22:49 feat(contact): add contact page with copy email and local time
+| * 2d0650a 12-02 22:48 feat(i18n): complete kk/ru/en dictionaries
+|/  
+*   e178593 12-02 23:05 Merge pull request #8 from bzrcerk/feat/projects
+|\  
+| * be5ceed 12-02 22:46 docs(todo): update task progress
+| * 956d524 12-02 22:46 feat(projects): add projects page with project sheet
+|/  
+*   e9fb6a1 12-02 23:04 Merge pull request #7 from bzrcerk/feat/beyond-plans
+|\  
+| * 3cb51af 12-02 22:41 feat(beyond): add beyond and plans pages
+| * 59f975d 12-02 22:40 feat(activity): add activity entity and list
+|/  
+*   3119a68 12-02 23:04 Merge pull request #6 from bzrcerk/feat/experience
+|\  
+| * 8c38b6e 12-02 22:27 feat(experience): add experience page sections
+| * 5898475 12-02 22:24 feat(experience): add experience entity and timeline
+|/  
+*   6bec226 12-02 23:04 Merge pull request #5 from bzrcerk/feat/home-education
+|\  
+| * 277aca0 12-02 22:19 feat(home): compose home page
+| * 3402670 12-02 22:16 feat(education): add university entity and header nav
+| * df1301e 12-02 22:07 docs(agents): update stack and icon rules
+| * ab62fb9 12-02 22:04 feat(home): add hero with blueprint cursor
+| * 8777b4e 12-02 22:04 feat(education): add semester list and education page
+|/  
+*   e46f283 12-02 23:04 Merge pull request #4 from bzrcerk/feat/prerequisite-map
+|\  
+| * 7e0e934 12-02 21:55 feat(map): add graph layout, details panel and pan/zoom
+| * 9fcbeb9 12-02 21:52 feat(map): add prerequisite map widget and route
+| * faf475a 12-02 21:49 feat(map): add course search, mode toggle and zoom controls
+| * 1e76fba 12-02 21:46 feat(subject): add course data and prerequisite graph helpers
+|/  
+*   9eea23c 12-02 23:03 Merge pull request #3 from bzrcerk/feat/page-sections
+|\  
+| * e4b1761 12-02 21:42 feat(ui): add PageHeader and Section components
+| * 22afbed 12-02 21:36 feat(routing): add beyond and plans routes
+| * 96bd51d 12-02 21:35 feat(contact): add contact channels entity
+|/  
+*   5436d22 12-02 23:03 Merge pull request #2 from bzrcerk/docs/spec-and-design
+|\  
+| * f6ce76e 12-02 21:27 docs: add setup guide, Claude rules and AI usage log
+| * 2250b5a 12-02 21:27 docs: add spec, design brief and course requirements
+|/  
+*   d12bdf6 12-02 23:03 Merge pull request #1 from bzrcerk/feat/layout-theme
+|\  
+| * bb5ee1f 12-02 21:21 feat(header): add language switcher and theme toggle
+| * f4a9c36 12-02 21:19 feat(header): add locale layout with nav and mobile menu
+| * 2e808a5 12-02 21:19 feat(ui): add shared layout primitives and icon wrapper
+|/  
+* 49e6680 12-01 18:45 feat(routing): add localized routes and FSD lint rules
+* 822c19f 12-01 18:43 feat(i18n): add locale config and shared building blocks
+* c0c6d92 12-01 17:47 chore: scaffold Next.js 16 app with static export
+* a47b038 12-02 22:55 style: add blueprint theme tokens (origin/feat/contact-i18n)
+* f6160a4 12-02 22:54 docs(content): update content source and project data
+* 62696af 12-02 22:49 feat(contact): add contact page with copy email and local time
+* 7633a45 12-02 22:48 feat(i18n): complete kk/ru/en dictionaries
+*   6ae2b4d 12-02 23:05 Merge pull request #8 from bzrcerk/feat/projects
+|\  
+| * d439110 12-02 22:46 docs(todo): update task progress (origin/feat/projects)
+| * 4bb0907 12-02 22:46 feat(projects): add projects page with project sheet
+|/  
+*   afc5eb0 12-02 23:04 Merge pull request #7 from bzrcerk/feat/beyond-plans
+|\  
+| * 54c3b5a 12-02 22:41 feat(beyond): add beyond and plans pages (origin/feat/beyond-plans)
+| * fae3c17 12-02 22:40 feat(activity): add activity entity and list
+|/  
+*   0abc9f4 12-02 23:04 Merge pull request #6 from bzrcerk/feat/experience
+|\  
+| * af59143 12-02 22:27 feat(experience): add experience page sections (origin/feat/experience)
+| * cbf5410 12-02 22:24 feat(experience): add experience entity and timeline
+|/  
+*   f7a9cc6 12-02 23:04 Merge pull request #5 from bzrcerk/feat/home-education
+|\  
+| * 37b272c 12-02 22:19 feat(home): compose home page (origin/feat/home-education)
+| * ab1c6f0 12-02 22:16 feat(education): add university entity and header nav
+| * 52d9709 12-02 22:07 docs(agents): update stack and icon rules
+| * 438ad61 12-02 22:04 feat(home): add hero with blueprint cursor
+| * ea73ef3 12-02 22:04 feat(education): add semester list and education page
+|/  
+*   5afee25 12-02 23:04 Merge pull request #4 from bzrcerk/feat/prerequisite-map
+|\  
+| * 3ff11df 12-02 21:55 feat(map): add graph layout, details panel and pan/zoom (origin/feat/prerequisite-map)
+| * 09365f1 12-02 21:52 feat(map): add prerequisite map widget and route
+| * 8f9143f 12-02 21:49 feat(map): add course search, mode toggle and zoom controls
+| * fe4c1c7 12-02 21:46 feat(subject): add course data and prerequisite graph helpers
+|/  
+*   e41e454 12-02 23:03 Merge pull request #3 from bzrcerk/feat/page-sections
+|\  
+| * f7ded76 12-02 21:42 feat(ui): add PageHeader and Section components (origin/feat/page-sections)
+| * cd3d737 12-02 21:36 feat(routing): add beyond and plans routes
+| * ee4b09b 12-02 21:35 feat(contact): add contact channels entity
+|/  
+*   75c0044 12-02 23:03 Merge pull request #2 from bzrcerk/docs/spec-and-design
+|\  
+| * c9bec96 12-02 21:27 docs: add setup guide, Claude rules and AI usage log (origin/docs/spec-and-design)
+| * 469443f 12-02 21:27 docs: add spec, design brief and course requirements
+|/  
+*   d769a14 12-02 23:03 Merge pull request #1 from bzrcerk/feat/layout-theme
+|\  
+| * a05ec37 12-02 21:21 feat(header): add language switcher and theme toggle (origin/feat/layout-theme)
+| * 29ac256 12-02 21:19 feat(header): add locale layout with nav and mobile menu
+| * b1b044b 12-02 21:19 feat(ui): add shared layout primitives and icon wrapper
+|/  
+* cb68ad7 12-01 18:45 feat(routing): add localized routes and FSD lint rules
+* 2173904 12-01 18:43 feat(i18n): add locale config and shared building blocks
+* 57e9393 12-01 17:47 chore: scaffold Next.js 16 app with static export

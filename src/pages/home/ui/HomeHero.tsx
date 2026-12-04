@@ -37,7 +37,7 @@ export function HomeHero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       <BlueprintCursor />
 
       <Container className="flex min-h-[calc(100dvh-4rem)] flex-col justify-between gap-10 pt-12 pb-8 md:pt-20">
-        <div className="relative grid gap-10 md:grid-cols-[55%_1fr]">
+        <div className="relative grid flex-1 gap-10 md:grid-cols-[55%_1fr]">
           <div className="animate-rise">
             <p className="mb-4 font-mono text-sm text-accent">{dict.home.role}</p>
             <h1 id="hero-title" className="text-6xl leading-[0.9] font-bold tracking-tighter sm:text-7xl lg:text-9xl">
@@ -55,14 +55,16 @@ export function HomeHero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             </Link>
           </div>
 
-          <div className="parallax [--parallax-shift:100px] md:absolute md:inset-y-0 md:right-0 md:w-[45%]">
+          {/* Portrait fills the hero height on desktop (3:4, head and shoulders); on mobile a 4:5 crop under the text. */}
+          <div className="parallax [--parallax-shift:100px] md:absolute md:inset-y-0 md:right-0 md:max-w-[45%]">
             <Image
               preload
               src="/images/home/hero.webp"
               alt={dict.home.photoAlt}
-              width={800}
-              height={1070}
-              className="aspect-4/3 w-full object-cover object-top md:aspect-auto md:h-full"
+              width={1085}
+              height={1450}
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="aspect-4/5 w-full rounded-2xl border border-line object-cover object-top shadow-[0_24px_48px_-24px] shadow-ink/40 md:aspect-3/4 md:h-full md:w-auto"
             />
           </div>
         </div>

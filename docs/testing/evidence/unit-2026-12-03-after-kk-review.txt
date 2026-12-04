@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 /sessions/rcw-018h5glaahfmvukytvz1fy8m/b
+
+ ✓ tests/unit/privacy.test.ts (107 tests) 21ms
+ ✓ tests/unit/i18n.test.ts (9 tests) 17ms
+ ✓ tests/unit/lib.test.ts (3 tests) 2ms
+ ✓ tests/unit/graph.test.ts (8 tests) 3ms
+
+ Test Files  4 passed (4)
+      Tests  127 passed (127)
+   Start at  18:36:03
+   Duration  238ms (import 58%, transform 25%, tests 15%, worker 2%)
+
