@@ -13,6 +13,7 @@
 | ~22:05 | `cpanel.infinityfree.com`: `ERR_SSL_PROTOCOL_ERROR` (curl: TLS internal error). `www.` and `dash.infinityfree.com` work | browser + curl | checked the status page |
 | ~22:10 | InfinityFree incident: "Control Panel on https://cpanel.infinityfree.com unreachable", Down since 09:51 UTC, reoccurred at 12:34 UTC (status.infinityfree.com/issues/2026-12-03-ftp-server-down/) | status page screenshot | waiting for the provider. Upload `out/` manually (File Manager → Upload & Unzip `site.zip`, or FileZilla → `/htdocs`) once it is resolved |
 | ~22:40 | FTP server answers (`220 Pure-FTPd`), but the web File Manager upload fails with "FTP login failed" | screenshot `2026-12-03-ftp-login-failed.png` | Same incident; the new account is not yet provisioned on FTP. Retry after the incident is resolved; reset the hosting password if login still fails |
+| ~23:35 | The subdomain answers over HTTPS with the system certificate, but shows the InfinityFree default page because `htdocs/` is empty; File Manager upload still does not work | screenshot `2026-12-03-host-default-page.png` | Prepared `site-release.zip` (169 files, Kazakh fixes + HSTS 1 day) and the curl checklist from AI Exchange 10; upload when the File Manager/FTP works |
 
 ## Release record
 | Item | Value |

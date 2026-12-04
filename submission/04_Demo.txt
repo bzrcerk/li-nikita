@@ -7,7 +7,8 @@ Languages: https://nikita-dev.page.gd/kk/   https://nikita-dev.page.gd/ru/   htt
 Repository: https://github.com/bzrcerk/li-nikita
 Vibe-coding platform: Claude Code (Anthropic CLI agent) and Claude.ai. Model: Claude Opus 5.5
 
-Final commit: [[STUDENT: git rev-parse HEAD]]   Tag: v1.0.0   Launch date: [[STUDENT: 2026-12-0X]]
+Final commit: 9fa05ca (main, 2026-12-03); the release commit and tag v1.0.0 follow the upload
+Launch date: pending, the upload is blocked by the InfinityFree File Manager/FTP outage (subdomain + HTTPS active since 2026-12-03)
 Test credentials: none (no login implemented; the site is public and read-only by design)
 
 How to check quickly:

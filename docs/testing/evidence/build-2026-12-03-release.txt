@@ -1,0 +1,60 @@
+> tsis-1@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 31ms
+- Experiments (use with caution):
+  ✓ globalNotFound
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 179ms
+  Running TypeScript ...
+  Finished TypeScript in 1336ms ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/28) ...
+  Generating static pages using 3 workers (7/28) 
+  Generating static pages using 3 workers (14/28) 
+  Generating static pages using 3 workers (21/28) 
+✓ Generating static pages using 3 workers (28/28) in 338ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[lang]
+│ ├ ● /kk
+│ ├ ● /ru
+│ └ ● /en
+├   /[lang]/beyond
+│ ├ ● /kk/beyond
+│ ├ ● /ru/beyond
+│ └ ● /en/beyond
+├   /[lang]/contact
+│ ├ ● /kk/contact
+│ ├ ● /ru/contact
+│ └ ● /en/contact
+├   /[lang]/education
+│ ├ ● /kk/education
+│ ├ ● /ru/education
+│ └ ● /en/education
+├   /[lang]/education/map
+│ ├ ● /kk/education/map
+│ ├ ● /ru/education/map
+│ └ ● /en/education/map
+├   /[lang]/experience
+│ ├ ● /kk/experience
+│ ├ ● /ru/experience
+│ └ ● /en/experience
+├   /[lang]/plans
+│ ├ ● /kk/plans
+│ ├ ● /ru/plans
+│ └ ● /en/plans
+└   /[lang]/projects
+  ├ ● /kk/projects
+  ├ ● /ru/projects
+  └ ● /en/projects
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+

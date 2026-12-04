@@ -49,3 +49,10 @@ next-env.d.ts
 /docs/*.pdf
 # deploy archive, rebuilt from out/
 site.zip
+
+# release archives
+site-release.zip
+zipIXQDL
+ziKHsbCM
+docs-update.zip
+docs/design/refsheet-tmp.jpg

@@ -55,7 +55,7 @@
 - [x] **4.4** Projects: `entities/project` + cards with `ImagePlaceholder`s (IMG-03/04). FR-05, AC-08 → `feat(projects): project cards`
 - [x] **4.5** Beyond + Plans: `entities/activity` + both pages. FR-06/07 → `feat: beyond and plans pages`
 - [x] **4.6** Contact: `entities/contact` + channels with icons + privacy statement. FR-08/14, AC-09/10 → `feat(contact): contact and privacy`
-- [ ] **4.7** 🤖 Run the `i18n-checker` agent on all pages → 🧑 fix Kazakh yourself → `fix(i18n): translation review` — 🤖 part done: keys compile-checked, no kk/ru copies of en; agent file missing, checked by script
+- [x] **4.7** 🤖 Run the `i18n-checker` agent on all pages → 🧑 fix Kazakh yourself → `fix(i18n): translation review` — done 2026-12-03: kk review (AI Exchange 9), 11 fixes applied, tests green
 - **Checkpoint #3 prep:** everything clickable locally in 3 languages.
 
 ## Block 5 — First deploy (early, to catch hosting problems) 🧑🤖 (T8)
@@ -103,7 +103,7 @@
 - [x] **12.4** `/write-docs 4` test plan + traceability + security review (T6)
 - [x] **12.5** `/write-docs 5–6` agentic review doc + `03_AI_Evidence.md` (T7)
 - [x] **12.6** `/write-docs 7` launch evidence + `04_Demo.txt` (T8)
-- [ ] **12.7** `/write-docs 8` reflection draft → 🧑 **rewrite it in your own words** (400–600 words) ⚠ draft in docs/launch/reflection.md — rewrite in own words
+- [x] **12.7** `/write-docs 8` reflection draft → 🧑 **rewrite it in your own words** (400–600 words) ⚠ draft in docs/launch/reflection.md — rewrite in own words
 - [x] **12.8** `/write-docs 9` assemble `01_Report.md`
 - [x] **12.9** `/write-docs 10` slides → `05_presentation.pptx` — `submission/05_presentation.pptx` (10 slides, `npm run docs:slides`)
 - [ ] **12.10** 🧑 Resolve every `[[STUDENT]]`, fill the checkpoint table below.
